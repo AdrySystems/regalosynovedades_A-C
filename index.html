@@ -1,0 +1,3438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regalos y Novedades A&amp;C — Ventas y Créditos</title>
+  <!-- Tipografía Inter y Playfair Display / Dancing Script para identidad A&C -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serifLogo: ['Playfair Display', 'Georgia', 'serif'],
+            scriptLogo: ['Dancing Script', 'cursive'],
+          },
+          colors: {
+            brand: {
+              50: '#FDF6F8',
+              100: '#F6D7DF',
+              200: '#E5DCE2',
+              300: '#E29AB5',
+              400: '#B56B88',
+              500: '#5B76C4',
+              600: '#1D1652',
+              700: '#15103D',
+              800: '#0F111A',
+            },
+            lotoAzul: '#5B76C4',
+            lotoAzulDark: '#8FA6FF',
+            malva: '#B56B88',
+            malvaDark: '#E29AB5',
+            rosapastel: '#F6D7DF',
+            marino: '#15103D',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Paleta profesional calibrada: Modo Claro editorial y Modo Oscuro de alto contraste */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF7F8;
+      background-image:
+        radial-gradient(circle at 8% 0%, rgba(246, 215, 223, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 92% 6%, rgba(91, 118, 196, 0.12) 0%, transparent 40%);
+      color: #15103D;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.dark body {
+      background-color: #0F111A;
+      background-image:
+        radial-gradient(circle at 8% 0%, rgba(143, 166, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 92% 6%, rgba(226, 154, 181, 0.10) 0%, transparent 38%);
+      color: #F3F4F8;
+    }
+
+    /* Superficies con acabado profesional y profundidad sutil */
+    .surface-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(253, 249, 250, 0.98) 100%);
+      border: 1px solid #E5DCE2;
+      box-shadow: 0 10px 26px -14px rgba(21, 16, 61, 0.14), 0 1px 3px rgba(21, 16, 61, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    html.dark .surface-card {
+      background: linear-gradient(180deg, rgba(25, 29, 43, 0.96) 0%, rgba(21, 24, 36, 0.98) 100%);
+      border: 1px solid #2C324B;
+      box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.65), 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Botones principales con brillo sutil al pasar el cursor o tocar */
+    .btn-primary-ac {
+      background: linear-gradient(135deg, #1D1652 0%, #2D237A 55%, #5B76C4 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -8px rgba(29, 22, 82, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary-ac:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 12px 22px -8px rgba(91, 118, 196, 0.6);
+    }
+    .btn-primary-ac:active {
+      transform: scale(0.99);
+    }
+    html.dark .btn-primary-ac {
+      background: linear-gradient(135deg, #8FA6FF 0%, #A9BAFF 55%, #E29AB5 100%);
+      color: #0F111A;
+      box-shadow: 0 8px 20px -8px rgba(143, 166, 255, 0.45);
+    }
+
+    /* Logotipo de mayor tamaño con reacción luminosa y táctil al tocar */
+    .brand-logo-interactive {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+      cursor: pointer;
+    }
+    .brand-logo-interactive:hover {
+      transform: translateY(-1px) scale(1.03);
+      border-color: #5B76C4;
+      box-shadow: 0 12px 26px -8px rgba(91, 118, 196, 0.45), 0 0 0 4px rgba(246, 215, 223, 0.75);
+    }
+    html.dark .brand-logo-interactive:hover {
+      border-color: #8FA6FF;
+      box-shadow: 0 14px 28px -8px rgba(143, 166, 255, 0.42), 0 0 0 4px rgba(143, 166, 255, 0.18);
+    }
+    .brand-logo-interactive.is-touched,
+    .brand-logo-interactive:active {
+      transform: scale(0.96);
+      filter: brightness(1.08) saturate(1.14);
+      border-color: #B56B88;
+      box-shadow: 0 0 0 6px rgba(246, 215, 223, 0.9), 0 14px 32px -6px rgba(181, 107, 136, 0.65);
+    }
+    html.dark .brand-logo-interactive.is-touched,
+    html.dark .brand-logo-interactive:active {
+      border-color: #E29AB5;
+      box-shadow: 0 0 0 6px rgba(226, 154, 181, 0.28), 0 14px 32px -6px rgba(143, 166, 255, 0.55);
+    }
+
+    /* Tarjeta total destacada en ventas */
+    .total-banner-ac {
+      background: linear-gradient(135deg, #15103D 0%, #241B66 60%, #4C63B6 100%);
+      box-shadow: 0 14px 28px -12px rgba(21, 16, 61, 0.45);
+    }
+    html.dark .total-banner-ac {
+      background: linear-gradient(135deg, #212740 0%, #2D3557 60%, #463554 100%);
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Enfoque limpio sin halos excesivos */
+    input:focus, select:focus, textarea:focus {
+      box-shadow: 0 0 0 3px rgba(91, 118, 196, 0.24);
+    }
+    html.dark input:focus,
+    html.dark select:focus,
+    html.dark textarea:focus {
+      box-shadow: 0 0 0 3px rgba(143, 166, 255, 0.28);
+    }
+    /* Notificaciones flotantes profesionales en pantalla */
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .toast-card {
+      animation: toastSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      backdrop-filter: blur(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    /* Estilos limpios para impresión de Ticket Térmico y Reporte */
+    @media print {
+      @page {
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #15103D !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      /* Modo impresión de ticket */
+      body.printing-ticket #app-wrapper,
+      body.printing-ticket #modal-backdrop,
+      body.printing-ticket #login-screen {
+        display: none !important;
+      }
+      body.printing-ticket #ticket-print-zone {
+        display: block !important;
+        width: 76mm;
+        max-width: 100%;
+        margin: 0 auto;
+        font-family: 'Inter', 'Courier New', monospace;
+        font-size: 11.5px;
+        line-height: 1.4;
+        color: #15103D;
+      }
+      .print-box {
+        border: 1px solid #E5DCE2 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+
+    /* Animación de sacudida sutil cuando el NIP es incorrecto */
+    @keyframes nipShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .nip-shake {
+      animation: nipShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF7F8] text-[#15103D] dark:bg-[#0F111A] dark:text-[#F3F4F8] min-h-screen flex flex-col transition-colors duration-200">
+  <!-- Notificaciones flotantes -->
+  <div id="toast-container" class="fixed top-3 right-3 sm:top-4 sm:right-4 z-50 flex flex-col gap-2 max-w-[calc(100vw-1.5rem)] sm:max-w-sm w-full pointer-events-none no-print"></div>
+
+  <!-- Pantalla de Login Centrada con NIP por defecto: 1234 -->
+  <section id="login-screen" class="fixed inset-0 z-30 flex items-center justify-center p-4 sm:p-6 overflow-y-auto no-print" aria-label="Acceso al sistema">
+    <div id="login-card" class="surface-card rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl border border-[#E5DCE2] dark:border-[#2C324B] space-y-6">
+      <!-- Encabezado con logotipo A&C centrado -->
+      <div class="text-center space-y-3">
+        <div
+          id="login-logo-box"
+          role="button"
+          tabindex="0"
+          title="Toca el logotipo de Regalos y Novedades A&C"
+          class="brand-logo-interactive w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl bg-white dark:bg-[#1F2436] border-2 border-[#E5DCE2] dark:border-[#2C324B] p-2 flex items-center justify-center overflow-hidden shadow-md ring-2 ring-[#F6D7DF]/85 dark:ring-[#8FA6FF]/25"
+        ></div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#F6D7DF]/80 dark:bg-[#3D2537] text-[#15103D] dark:text-[#F6D7DF] mb-1.5">
+            ACCESO AL SISTEMA
+          </span>
+          <p class="text-xs sm:text-sm font-semibold text-[#544E78] dark:text-[#A4ACC4] mt-1">
+            INGRESA TU NIP
+          </p>
+        </div>
+      </div>
+
+      <!-- Indicadores visuales de los 4 dígitos del NIP -->
+      <div class="space-y-3">
+        <div id="nip-dots" class="flex items-center justify-center gap-3.5" aria-hidden="true">
+          <span class="nip-dot w-4 h-4 rounded-full border-2 border-[#1D1652] dark:border-[#8FA6FF] bg-transparent transition-all duration-150"></span>
+          <span class="nip-dot w-4 h-4 rounded-full border-2 border-[#1D1652] dark:border-[#8FA6FF] bg-transparent transition-all duration-150"></span>
+          <span class="nip-dot w-4 h-4 rounded-full border-2 border-[#1D1652] dark:border-[#8FA6FF] bg-transparent transition-all duration-150"></span>
+          <span class="nip-dot w-4 h-4 rounded-full border-2 border-[#1D1652] dark:border-[#8FA6FF] bg-transparent transition-all duration-150"></span>
+        </div>
+
+        <div class="relative">
+          <input
+            type="password"
+            id="login-nip-input"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="••••"
+            autocomplete="current-password"
+            aria-label="NIP de acceso"
+            class="w-full px-4 py-3 rounded-2xl border-2 border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-center text-2xl font-extrabold tracking-[0.55em] placeholder-[#7D769E] dark:placeholder-[#7A839E] focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] outline-none"
+          />
+        </div>
+
+        <p id="login-error-msg" class="hidden text-center text-xs font-extrabold text-[#B56B88] dark:text-[#E29AB5]">
+          NIP INCORRECTO. INTENTA NUEVAMENTE.
+        </p>
+
+        <p class="text-center text-[11px] font-bold text-[#544E78] dark:text-[#A4ACC4]">
+          NIP POR DEFECTO: <span class="px-2 py-0.5 rounded-md bg-[#F6D7DF]/70 dark:bg-[#2A2238] text-[#15103D] dark:text-[#F6D7DF] font-extrabold">1234</span>
+        </p>
+      </div>
+
+      <!-- Teclado numérico táctil profesional -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" data-nip-key="1" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">1</button>
+        <button type="button" data-nip-key="2" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">2</button>
+        <button type="button" data-nip-key="3" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">3</button>
+        <button type="button" data-nip-key="4" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">4</button>
+        <button type="button" data-nip-key="5" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">5</button>
+        <button type="button" data-nip-key="6" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">6</button>
+        <button type="button" data-nip-key="7" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">7</button>
+        <button type="button" data-nip-key="8" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">8</button>
+        <button type="button" data-nip-key="9" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">9</button>
+        <button type="button" id="btn-nip-limpiar" class="py-3.5 rounded-2xl border border-[#E29AB5]/70 bg-[#F6D7DF]/65 hover:bg-[#F6D7DF] dark:bg-[#3D2537] dark:hover:bg-[#4D2E45] text-xs font-extrabold text-[#15103D] dark:text-[#F6D7DF] transition cursor-pointer">
+          LIMPIAR
+        </button>
+        <button type="button" data-nip-key="0" class="nip-key py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">0</button>
+        <button type="button" id="btn-nip-borrar" aria-label="Borrar último dígito" class="py-3.5 rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-sm font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer">
+          ⌫
+        </button>
+      </div>
+
+      <!-- Botón principal de acceso -->
+      <button
+        type="button"
+        id="btn-entrar-sistema"
+        class="btn-primary-ac w-full py-4 px-5 rounded-2xl font-extrabold text-sm sm:text-base tracking-wide cursor-pointer"
+      >
+        🔓 INGRESAR AL SISTEMA
+      </button>
+
+      <!-- Controles rápidos de tema y sonido en el login -->
+      <div class="flex items-center justify-between pt-2 border-t border-[#E5DCE2]/80 dark:border-[#2C324B] text-xs font-bold text-[#544E78] dark:text-[#A4ACC4]">
+        <button type="button" id="login-btn-sound" class="hover:text-[#15103D] dark:hover:text-[#F3F4F8] transition cursor-pointer">
+          <span id="login-sound-label">🔊 SONIDO ACTIVADO</span>
+        </button>
+        <button type="button" id="login-btn-theme" class="hover:text-[#15103D] dark:hover:text-[#F3F4F8] transition cursor-pointer">
+          <span id="login-theme-label">🌙 MODO OSCURO</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ventana Modal limpia y reutilizable -->
+  <div id="modal-backdrop" class="fixed inset-0 z-40 bg-[#090B12]/75 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-5 no-print" role="dialog" aria-modal="true">
+    <div id="modal-content" class="surface-card text-[#15103D] dark:text-[#F3F4F8] rounded-2xl shadow-2xl w-full max-w-xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- Zona exclusiva para impresión de Ticket -->
+  <div id="ticket-print-zone" class="print-only"></div>
+
+  <!-- Contenedor principal (oculto hasta validar el NIP) -->
+  <div id="app-wrapper" class="hidden flex-1 flex-col w-full">
+
+    <!-- Encabezado compacto y profesional con logo_A&C.png + respaldo SVG -->
+    <header class="bg-white/90 dark:bg-[#171A26]/90 border-b border-[#E5DCE2] dark:border-[#2C324B] sticky top-0 z-30 no-print backdrop-blur-md shadow-2xs">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+        <!-- Logotipo A&C Regalos y Novedades -->
+        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+          <div
+            id="header-logo-box"
+            role="button"
+            tabindex="0"
+            title="Toca el logotipo de Regalos y Novedades A&C"
+            aria-label="Logotipo Regalos y Novedades A&C"
+            class="brand-logo-interactive w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 shrink-0 rounded-2xl bg-white dark:bg-[#1F2436] border-2 border-[#E5DCE2] dark:border-[#2C324B] p-1.5 flex items-center justify-center overflow-hidden shadow-md ring-2 ring-[#F6D7DF]/85 dark:ring-[#8FA6FF]/25"
+          ></div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-lg lg:text-xl font-extrabold tracking-tight text-[#15103D] dark:text-[#F3F4F8] leading-tight truncate">
+              Regalos y Novedades A&amp;C
+            </h1>
+            <p class="text-[11px] sm:text-xs text-[#544E78] dark:text-[#A4ACC4] truncate">
+              Libreta Digital de Ventas, Clientes y Abonos
+            </p>
+            <p id="logo-path-hint" class="hidden text-[10px] text-[#5B76C4] dark:text-[#8FA6FF] truncate">
+              Coloca <code class="font-semibold">logo_A&amp;C.png</code> en la misma carpeta de este archivo para mostrar tu logotipo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Controles útiles en encabezado: Sonidos y Tema Claro/Oscuro -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            id="btn-sound"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] border border-[#E5DCE2] dark:border-[#2C324B] transition cursor-pointer"
+            title="Activar o silenciar sonidos del sistema"
+          >
+            <span id="sound-icon">🔊</span>
+            <span id="sound-text" class="hidden sm:inline">Sonido: Activado</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-theme"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] border border-[#E5DCE2] dark:border-[#2C324B] transition cursor-pointer"
+            title="Cambiar apariencia clara u oscura"
+          >
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text" class="hidden sm:inline">Modo Oscuro</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-bloquear-sistema"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-[#F6D7DF]/75 hover:bg-[#F6D7DF] dark:bg-[#3D2537] dark:hover:bg-[#4D2E45] text-[#15103D] dark:text-[#F6D7DF] border border-[#E29AB5] transition cursor-pointer"
+            title="Bloquear pantalla con NIP"
+          >
+            <span>🔒</span>
+            <span class="hidden md:inline">Bloquear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Pestañas grandes y numeradas adaptables a cualquier pantalla -->
+      <nav class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-3" aria-label="Menú principal">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-tab="clientes" class="nav-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+            <span>👥</span>
+            <span class="truncate">1. Clientes</span>
+          </button>
+
+          <button type="button" data-tab="venta" class="nav-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+            <span>🛍️</span>
+            <span class="truncate">2. Registrar Venta</span>
+          </button>
+
+          <button type="button" data-tab="abonos" class="nav-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+            <span>💵</span>
+            <span class="truncate">3. Abonos</span>
+            <span id="badge-deudores" class="px-2 py-0.5 text-xs rounded-full bg-[#F6D7DF] dark:bg-[#E29AB5] text-[#15103D] font-extrabold">0</span>
+          </button>
+
+          <button type="button" data-tab="reporte" class="nav-tab flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+            <span>📊</span>
+            <span class="truncate">4. Reporte</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Área de contenido adaptable -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+
+      <!-- ===================================================================
+           SECCIÓN 1: 1. CLIENTES
+           =================================================================== -->
+      <section id="view-clientes" class="tab-view space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+          <!-- Bloque Izquierdo: Registro Rápido de Cliente -->
+          <div class="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-6">
+            <div class="mb-4 pb-3 border-b border-[#E5DCE2]/80 dark:border-[#2C324B]">
+              <h2 class="text-base sm:text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">Registrar Nuevo Cliente</h2>
+              <p class="text-xs sm:text-sm text-[#544E78] dark:text-[#A4ACC4] mt-0.5">
+                Anota sus datos una sola vez para llevar control de sus compras y créditos.
+              </p>
+            </div>
+
+            <form id="form-alta-cliente" class="space-y-4">
+              <div>
+                <label for="cli-nombre" class="block text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1.5">
+                  Nombre completo <span class="text-[#B56B88] dark:text-[#E29AB5]">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="cli-nombre"
+                  placeholder="Ej. María Guadalupe Cruz"
+                  required
+                  autocomplete="off"
+                  class="w-full px-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] placeholder-[#7D769E] dark:placeholder-[#7A839E] text-sm sm:text-base focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] focus:border-[#5B76C4] dark:focus:border-[#8FA6FF] outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="cli-lugar" class="block text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1.5">
+                  Lugar / Comunidad <span class="text-[#B56B88] dark:text-[#E29AB5]">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="cli-lugar"
+                  value="Corupo"
+                  required
+                  autocomplete="off"
+                  class="w-full px-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-sm sm:text-base font-medium focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] focus:border-[#5B76C4] dark:focus:border-[#8FA6FF] outline-none"
+                />
+                <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] mt-1">Por defecto es "Corupo", pero puedes editarlo libremente.</p>
+              </div>
+
+              <div>
+                <label for="cli-telefono" class="block text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1.5">
+                  Teléfono / WhatsApp <span class="text-[#544E78] dark:text-[#A4ACC4] font-normal">(opcional)</span>
+                </label>
+                <input
+                  type="tel"
+                  id="cli-telefono"
+                  placeholder="Ej. 4521234567"
+                  autocomplete="off"
+                  class="w-full px-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] placeholder-[#7D769E] dark:placeholder-[#7A839E] text-sm sm:text-base focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] focus:border-[#5B76C4] dark:focus:border-[#8FA6FF] outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="cli-nota" class="block text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1.5">
+                  Nota <span class="text-[#544E78] dark:text-[#A4ACC4] font-normal">(opcional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="cli-nota"
+                  placeholder="Ej. Paga los sábados, referencia de casa..."
+                  autocomplete="off"
+                  class="w-full px-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] placeholder-[#7D769E] dark:placeholder-[#7A839E] text-sm sm:text-base focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] focus:border-[#5B76C4] dark:focus:border-[#8FA6FF] outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="btn-primary-ac w-full py-3.5 px-5 rounded-xl font-extrabold text-sm sm:text-base cursor-pointer"
+              >
+                Guardar Cliente
+              </button>
+            </form>
+          </div>
+
+          <!-- Bloque Derecho: Directorio de Clientes -->
+          <div class="lg:col-span-7 surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E5DCE2]/80 dark:border-[#2C324B]">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">
+                  Directorio de Clientes (<span id="total-clientes-count">0</span>)
+                </h2>
+                <p class="text-xs sm:text-sm text-[#544E78] dark:text-[#A4ACC4]">
+                  Toca un cliente para ver su expediente, compras y abonos.
+                </p>
+              </div>
+            </div>
+
+            <!-- Buscador rápido por nombre o lugar -->
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5B76C4] dark:text-[#8FA6FF]">🔍</span>
+              <input
+                type="search"
+                id="buscar-clientes"
+                placeholder="Buscar cliente por nombre o lugar (ej. Corupo)..."
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] placeholder-[#7D769E] dark:placeholder-[#7A839E] text-sm sm:text-base focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] outline-none"
+              />
+            </div>
+
+            <!-- Tarjetas limpias de clientes -->
+            <div id="lista-clientes-cards" class="space-y-2.5 max-h-[60vh] lg:max-h-[560px] overflow-y-auto pr-1"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECCIÓN 2: 2. REGISTRAR VENTA (FLUJO GUIADO EN 3 PASOS)
+           =================================================================== -->
+      <section id="view-venta" class="tab-view hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+          <!-- COLUMNA IZQUIERDA: PASO 1 y PASO 2 -->
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+
+            <!-- PASO 1: ¿A quién le vendes? -->
+            <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 text-sm sm:text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">
+                  <span class="w-7 h-7 rounded-full bg-[#1D1652] dark:bg-[#8FA6FF] text-white dark:text-[#0F111A] text-xs font-extrabold inline-flex items-center justify-center shrink-0">1</span>
+                  <span>Paso 1: ¿A quién le vendes?</span>
+                </span>
+                <button
+                  type="button"
+                  id="btn-modal-nuevo-cliente"
+                  class="px-3.5 py-2 rounded-xl bg-[#F6D7DF] hover:bg-[#EBBFC9] dark:bg-[#3A2333] dark:hover:bg-[#4A2C41] text-[#15103D] dark:text-[#F6D7DF] border border-[#E29AB5]/50 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+                >
+                  + Nuevo Cliente
+                </button>
+              </div>
+
+              <!-- Combo selector con filtro rápido integrado -->
+              <div id="cliente-combo-wrapper" class="relative">
+                <button
+                  type="button"
+                  id="cliente-combo-btn"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  class="w-full px-4 py-3.5 rounded-xl border-2 border-[#E5DCE2] dark:border-[#2C324B] hover:border-[#5B76C4] dark:hover:border-[#8FA6FF] bg-[#FAF7F8] dark:bg-[#1F2436] text-left flex items-center justify-between gap-3 transition cursor-pointer"
+                >
+                  <div class="min-w-0">
+                    <p id="combo-label-principal" class="text-sm sm:text-base font-extrabold text-[#15103D] dark:text-[#F3F4F8] truncate">
+                      Público General - Venta de Contado
+                    </p>
+                    <p id="combo-label-secundario" class="text-xs text-[#544E78] dark:text-[#A4ACC4] truncate mt-0.5">
+                      Toca aquí para buscar o elegir un cliente registrado
+                    </p>
+                  </div>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#5B76C4] dark:text-[#8FA6FF] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                <!-- Panel desplegable del Combo -->
+                <div id="cliente-combo-menu" class="hidden absolute left-0 right-0 mt-1.5 z-30 surface-card rounded-2xl shadow-xl overflow-hidden">
+                  <div class="p-3 bg-[#FAF7F8] dark:bg-[#1F2436] border-b border-[#E5DCE2] dark:border-[#2C324B]">
+                    <input
+                      type="text"
+                      id="cliente-combo-search"
+                      placeholder="🔍 Escribe nombre o lugar (ej. Corupo)..."
+                      autocomplete="off"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-white dark:bg-[#171A26] text-[#15103D] dark:text-[#F3F4F8] placeholder-[#7D769E] dark:placeholder-[#7A839E] text-sm focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] outline-none"
+                    />
+                  </div>
+                  <div id="cliente-combo-list" role="listbox" class="max-h-64 overflow-y-auto divide-y divide-[#E5DCE2]/70 dark:divide-[#2C324B]"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 2: ¿Qué artículos se lleva? (Captura directa libre) -->
+            <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+              <div>
+                <h2 class="inline-flex items-center gap-2 text-sm sm:text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">
+                  <span class="w-7 h-7 rounded-full bg-[#1D1652] dark:bg-[#8FA6FF] text-white dark:text-[#0F111A] text-xs font-extrabold inline-flex items-center justify-center shrink-0">2</span>
+                  <span>Paso 2: ¿Qué artículos se lleva?</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-[#544E78] dark:text-[#A4ACC4] mt-1">
+                  Escribe la prenda, regalo o novedad, su cantidad y precio. Presiona <strong>"+ Agregar a la venta"</strong> o <strong>Entrar</strong>.
+                </p>
+              </div>
+
+              <form id="form-agregar-articulo" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                  <!-- 1. Descripción del producto/regalo/ropa -->
+                  <div class="sm:col-span-6">
+                    <label for="art-descripcion" class="block text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">
+                      Producto / Regalo / Ropa
+                    </label>
+                    <input
+                      type="text"
+                      id="art-descripcion"
+                      placeholder="Ej. Blusa dama talla M, Caja de regalo..."
+                      required
+                      autocomplete="off"
+                      class="w-full px-3.5 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] placeholder-[#7D769E] dark:placeholder-[#7A839E] text-sm sm:text-base focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] outline-none"
+                    />
+                  </div>
+
+                  <!-- 2. Cantidad con botones - y + -->
+                  <div class="sm:col-span-3">
+                    <label for="art-cantidad" class="block text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">
+                      Cantidad
+                    </label>
+                    <div class="flex items-center rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] overflow-hidden">
+                      <button
+                        type="button"
+                        id="btn-cant-menos"
+                        aria-label="Disminuir cantidad"
+                        class="px-3 py-3 font-extrabold text-[#15103D] dark:text-[#F3F4F8] hover:bg-[#F6D7DF]/60 dark:hover:bg-[#2A304A] transition cursor-pointer select-none"
+                      >
+                        -
+                      </button>
+                      <input
+                        type="number"
+                        id="art-cantidad"
+                        min="1"
+                        step="1"
+                        value="1"
+                        required
+                        class="w-full py-3 bg-transparent text-[#15103D] dark:text-[#F3F4F8] text-sm sm:text-base font-extrabold text-center focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        id="btn-cant-mas"
+                        aria-label="Aumentar cantidad"
+                        class="px-3 py-3 font-extrabold text-[#15103D] dark:text-[#F3F4F8] hover:bg-[#F6D7DF]/60 dark:hover:bg-[#2A304A] transition cursor-pointer select-none"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- 3. Precio unitario ($) -->
+                  <div class="sm:col-span-3">
+                    <label for="art-precio" class="block text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">
+                      Precio unitario ($)
+                    </label>
+                    <input
+                      type="number"
+                      id="art-precio"
+                      min="0.5"
+                      step="0.5"
+                      placeholder="0.00"
+                      required
+                      class="w-full px-3.5 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] placeholder-[#7D769E] dark:placeholder-[#7A839E] text-sm sm:text-base font-extrabold focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] outline-none"
+                    />
+                  </div>
+                </div>
+
+                <!-- 4. Botón + Agregar -->
+                <button
+                  type="submit"
+                  class="btn-primary-ac w-full py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base cursor-pointer"
+                >
+                  + Agregar a la venta
+                </button>
+              </form>
+
+              <!-- Lista limpia de artículos agregados -->
+              <div class="pt-2 border-t border-[#E5DCE2] dark:border-[#2C324B]">
+                <div id="lista-articulos-venta"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- COLUMNA DERECHA: PASO 3: ¿Cómo paga? -->
+          <div class="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-6 space-y-5 lg:sticky lg:top-32">
+            <h2 class="inline-flex items-center gap-2 text-sm sm:text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">
+              <span class="w-7 h-7 rounded-full bg-[#1D1652] dark:bg-[#8FA6FF] text-white dark:text-[#0F111A] text-xs font-extrabold inline-flex items-center justify-center shrink-0">3</span>
+              <span>Paso 3: ¿Cómo paga?</span>
+            </h2>
+
+            <!-- TOTAL A PAGAR en grande y claro -->
+            <div class="total-banner-ac rounded-2xl text-white p-5 text-center border border-[#3B308C] dark:border-[#4B5682]">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#F6D7DF]">TOTAL A PAGAR</p>
+              <p id="venta-total-grande" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">$0.00</p>
+            </div>
+
+            <!-- Dos botones grandes tipo interruptor -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                id="btn-pago-contado"
+                class="py-3.5 px-3 rounded-xl border-2 font-extrabold text-sm transition cursor-pointer flex flex-col items-center justify-center gap-0.5"
+              >
+                <span>💵 CONTADO</span>
+                <span class="text-[11px] font-medium opacity-85">Paga todo hoy</span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-pago-credito"
+                class="py-3.5 px-3 rounded-xl border-2 font-extrabold text-sm transition cursor-pointer flex flex-col items-center justify-center gap-0.5"
+              >
+                <span>📒 CRÉDITO</span>
+                <span class="text-[11px] font-medium opacity-85">Fiado / a pagos</span>
+              </button>
+            </div>
+
+            <!-- Panel CONTADO -->
+            <div id="panel-pago-contado" class="rounded-2xl bg-[#FAF7F8] dark:bg-[#1F2436] border border-[#E5DCE2] dark:border-[#2C324B] p-4 space-y-3">
+              <div>
+                <label for="input-paga-con" class="block text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">
+                  Con cuánto paga ($) <span class="font-normal text-[#544E78] dark:text-[#A4ACC4]">(opcional)</span>
+                </label>
+                <input
+                  type="number"
+                  id="input-paga-con"
+                  min="0"
+                  step="1"
+                  placeholder="Ej. 500"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-white dark:bg-[#171A26] text-[#15103D] dark:text-[#F3F4F8] placeholder-[#7D769E] dark:placeholder-[#7A839E] text-base font-extrabold focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] outline-none"
+                />
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-[#E5DCE2] dark:border-[#2C324B]">
+                <span class="text-sm font-bold text-[#15103D] dark:text-[#F3F4F8]">Cambio a devolver:</span>
+                <span id="texto-cambio" class="text-xl font-extrabold text-[#5B76C4] dark:text-[#8FA6FF]">$0.00</span>
+              </div>
+            </div>
+
+            <!-- Panel CRÉDITO -->
+            <div id="panel-pago-credito" class="hidden rounded-2xl bg-[#F6D7DF]/45 dark:bg-[#291E2E] border border-[#E29AB5]/60 p-4 space-y-3">
+              <!-- Aviso amable si está elegido Público General -->
+              <div id="aviso-credito-publico" class="hidden p-3 rounded-xl bg-[#F6D7DF] dark:bg-[#3D2537] border border-[#B56B88] dark:border-[#E29AB5] text-xs font-bold text-[#15103D] dark:text-[#F6D7DF]">
+                ⚠️ Para vender a crédito, selecciona o registra arriba a un cliente con nombre.
+              </div>
+
+              <div>
+                <label for="input-enganche" class="block text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">
+                  ¿Deja algún enganche o anticipo hoy? ($)
+                </label>
+                <input
+                  type="number"
+                  id="input-enganche"
+                  min="0"
+                  step="1"
+                  value="0"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#E29AB5]/70 dark:border-[#4A3248] bg-white dark:bg-[#171A26] text-[#15103D] dark:text-[#F3F4F8] text-base font-extrabold focus:ring-2 focus:ring-[#B56B88] dark:focus:ring-[#E29AB5] outline-none"
+                />
+              </div>
+
+              <!-- Botones rápidos de enganche -->
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" onclick="ponerEngancheRapido(0)" class="py-1.5 rounded-lg bg-white/85 hover:bg-white dark:bg-[#171A26] dark:hover:bg-[#22273B] border border-[#E5DCE2] dark:border-[#2C324B] text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">$0</button>
+                <button type="button" onclick="ponerEngancheRapido(100)" class="py-1.5 rounded-lg bg-white/85 hover:bg-white dark:bg-[#171A26] dark:hover:bg-[#22273B] border border-[#E5DCE2] dark:border-[#2C324B] text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">$100</button>
+                <button type="button" onclick="ponerEngancheRapido(200)" class="py-1.5 rounded-lg bg-white/85 hover:bg-white dark:bg-[#171A26] dark:hover:bg-[#22273B] border border-[#E5DCE2] dark:border-[#2C324B] text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">$200</button>
+                <button type="button" onclick="ponerEngancheRapido(500)" class="py-1.5 rounded-lg bg-white/85 hover:bg-white dark:bg-[#171A26] dark:hover:bg-[#22273B] border border-[#E5DCE2] dark:border-[#2C324B] text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">$500</button>
+              </div>
+
+              <div class="pt-2 border-t border-[#E29AB5]/60 text-center">
+                <span class="block text-xs font-bold text-[#15103D] dark:text-[#F3F4F8]">Saldo que quedará debiendo:</span>
+                <span id="texto-saldo-debiendo" class="text-2xl font-extrabold text-[#B56B88] dark:text-[#E29AB5]">$0.00</span>
+              </div>
+            </div>
+
+            <!-- Botón principal enorme y claro -->
+            <button
+              type="button"
+              id="btn-finalizar-venta"
+              class="btn-primary-ac w-full py-4 px-5 rounded-2xl font-extrabold text-sm sm:text-lg cursor-pointer"
+            >
+              ✅ FINALIZAR Y GUARDAR VENTA
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECCIÓN 3: 3. ABONOS
+           =================================================================== -->
+      <section id="view-abonos" class="tab-view hidden space-y-5 sm:space-y-6">
+        <!-- Resumen superior simple con 2 tarjetas grandes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="surface-card rounded-2xl p-4 sm:p-5">
+            <p class="text-xs sm:text-sm font-bold text-[#544E78] dark:text-[#A4ACC4]">Total por cobrar en la calle</p>
+            <p id="abonos-total-calle" class="text-2xl sm:text-3xl font-extrabold text-[#B56B88] dark:text-[#E29AB5] mt-1">$0.00</p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-4 sm:p-5">
+            <p class="text-xs sm:text-sm font-bold text-[#544E78] dark:text-[#A4ACC4]">Clientes con saldo pendiente</p>
+            <p id="abonos-clientes-deben" class="text-2xl sm:text-3xl font-extrabold text-[#5B76C4] dark:text-[#8FA6FF] mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Buscador rápido y filtro con Pendientes / Liquidados / Todos -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-3 justify-between">
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5B76C4] dark:text-[#8FA6FF]">🔍</span>
+            <input
+              type="search"
+              id="buscar-abonos"
+              placeholder="Buscar cliente por nombre o lugar (ej. Corupo)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] placeholder-[#7D769E] dark:placeholder-[#7A839E] text-sm focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF] outline-none"
+            />
+          </div>
+
+          <div class="inline-flex rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] p-1 border border-[#E5DCE2] dark:border-[#2C324B] self-start sm:self-auto">
+            <button type="button" data-filtro-abono="pendientes" class="filtro-abono-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">
+              Pendientes
+            </button>
+            <button type="button" data-filtro-abono="liquidadas" class="filtro-abono-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">
+              Liquidados
+            </button>
+            <button type="button" data-filtro-abono="todos" class="filtro-abono-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">
+              Todos
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista clara de ventas a crédito -->
+        <div id="lista-creditos-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ===================================================================
+           SECCIÓN 4: 4. REPORTE
+           =================================================================== -->
+      <section id="view-reporte" class="tab-view hidden space-y-5 sm:space-y-6">
+        <!-- Encabezado visible solo al imprimir con logotipo A&C -->
+        <div class="print-only border-b border-[#E5DCE2] pb-3 mb-4">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div id="print-reporte-logo" style="width:60px; height:60px;"></div>
+            <div>
+              <h1 class="text-xl font-extrabold text-[#15103D]">Regalos y Novedades A&amp;C — Reporte de Ventas y Caja</h1>
+              <p id="print-reporte-info" class="text-xs text-[#544E78] mt-0.5"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controles superiores -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+          <!-- Selector de periodo con 4 botones claros -->
+          <div class="inline-flex flex-wrap rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] p-1 border border-[#E5DCE2] dark:border-[#2C324B]">
+            <button type="button" data-periodo="hoy" class="periodo-btn px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">Hoy</button>
+            <button type="button" data-periodo="semana" class="periodo-btn px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">Esta Semana</button>
+            <button type="button" data-periodo="mes" class="periodo-btn px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">Este Mes</button>
+            <button type="button" data-periodo="todo" class="periodo-btn px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">Todo</button>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" id="btn-imprimir-reporte" class="px-4 py-2.5 rounded-xl bg-[#1D1652] hover:bg-[#15103D] dark:bg-[#252B42] dark:hover:bg-[#2F3654] text-white text-xs sm:text-sm font-extrabold border border-transparent dark:border-[#3A4366] cursor-pointer">
+              🖨️ Imprimir Reporte
+            </button>
+            <button type="button" id="btn-descargar-csv" class="btn-primary-ac px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+              📥 Exportar a Hoja de Cálculo
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Tarjetas de resumen fáciles de entender -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="print-box surface-card rounded-2xl p-4 sm:p-5">
+            <p class="text-xs sm:text-sm font-bold text-[#544E78] dark:text-[#A4ACC4]">Ventas Totales</p>
+            <p id="rep-ventas-totales" class="text-2xl sm:text-3xl font-extrabold text-[#15103D] dark:text-[#F3F4F8] mt-1">$0.00</p>
+            <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] mt-1">Suma de todo lo vendido</p>
+          </div>
+
+          <div class="print-box surface-card rounded-2xl p-4 sm:p-5">
+            <p class="text-xs sm:text-sm font-bold text-[#544E78] dark:text-[#A4ACC4]">Ventas de Contado</p>
+            <p id="rep-ventas-contado" class="text-2xl sm:text-3xl font-extrabold text-[#5B76C4] dark:text-[#8FA6FF] mt-1">$0.00</p>
+            <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] mt-1">Pagadas completas al momento</p>
+          </div>
+
+          <div class="print-box surface-card rounded-2xl p-4 sm:p-5">
+            <p class="text-xs sm:text-sm font-bold text-[#544E78] dark:text-[#A4ACC4]">Ventas a Crédito</p>
+            <p id="rep-ventas-credito" class="text-2xl sm:text-3xl font-extrabold text-[#B56B88] dark:text-[#E29AB5] mt-1">$0.00</p>
+            <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] mt-1">Vendidas fiado / a pagos</p>
+          </div>
+
+          <div class="print-box total-banner-ac rounded-2xl text-white p-4 sm:p-5 border border-[#3B308C] dark:border-[#4B5682]">
+            <p class="text-xs sm:text-sm font-bold text-[#F6D7DF]">Dinero Real que Entró a Caja</p>
+            <p id="rep-dinero-caja" class="text-2xl sm:text-3xl font-extrabold mt-1">$0.00</p>
+            <p class="text-xs text-[#F6D7DF]/85 mt-1">Contado + Enganches + Abonos</p>
+          </div>
+        </div>
+
+        <!-- Tabla limpia con todos los movimientos del periodo -->
+        <div class="print-box surface-card rounded-2xl p-4 sm:p-5">
+          <h3 class="text-base font-extrabold text-[#15103D] dark:text-[#F3F4F8] mb-4">Movimientos del Periodo</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-[#E5DCE2] dark:border-[#2C324B] text-xs font-extrabold uppercase text-[#544E78] dark:text-[#A4ACC4]">
+                  <th class="py-3 px-3">Fecha / Hora</th>
+                  <th class="py-3 px-3">Tipo</th>
+                  <th class="py-3 px-3">Cliente</th>
+                  <th class="py-3 px-3">Detalle</th>
+                  <th class="py-3 px-3 text-right">Monto</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-movimientos-body" class="divide-y divide-[#E5DCE2]/70 dark:divide-[#2C324B]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Botones discretos al final para respaldo y reiniciar sistema con doble confirmación -->
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-2 no-print">
+          <button type="button" id="btn-exportar-respaldo" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#F6D7DF]/50 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] border border-[#E5DCE2] dark:border-[#2C324B] cursor-pointer">
+            💾 Guardar Copia de Seguridad
+          </button>
+          <button type="button" id="btn-reiniciar-sistema" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F6D7DF]/70 hover:bg-[#F6D7DF] dark:bg-[#362030] dark:hover:bg-[#45283D] text-[#15103D] dark:text-[#F6D7DF] border border-[#E29AB5] cursor-pointer">
+            🔄 Reiniciar sistema (borrar todo)
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pie de página discreto -->
+    <footer class="border-t border-[#E5DCE2] dark:border-[#2C324B] py-4 px-3 sm:px-6 text-center text-xs text-[#544E78] dark:text-[#A4ACC4] no-print">
+      Regalos y Novedades A&amp;C · Diseñado y desarrollado por: Adry System's
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * REGALOS Y NOVEDADES A&C — LIBRETA DIGITAL DE VENTAS, CLIENTES Y ABONOS
+     * Código limpio, autocontenido, sin datos de ejemplo y persistente en localStorage.
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'regalos_novedades_ac_v5_clean';
+    const THEME_KEY = 'regalos_novedades_ac_theme_v5';
+    const SOUND_KEY = 'regalos_novedades_ac_sound_v5';
+
+    // Logotipo SVG nítido y escalable de respaldo para A&C Regalos y Novedades
+    function getLogoSVG(className = 'w-full h-full') {
+      return `
+        <svg viewBox="0 0 240 240" class="${className}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A&C Regalos y Novedades">
+          <!-- Rectángulo vertical rosa pastel suave detrás de la mitad izquierda -->
+          <rect x="38" y="42" width="88" height="156" fill="#F6D7DF" rx="2" />
+
+          <!-- Flor de loto estilizada arriba dividida: azul periwinkle (#7E94CE) izquierda y rosa palo/malva (#D7A4B5) derecha -->
+          <g transform="translate(120, 62)">
+            <path d="M-2 10 C-8 2, -10 -8, -2 -16 C4 -8, 2 2, -2 10 Z" fill="#7E94CE" />
+            <path d="M-4 11 C-14 7, -21 -1, -18 -11 C-9 -10, -4 -2, -4 11 Z" fill="#7E94CE" opacity="0.9" />
+            <path d="M-6 12 C-18 13, -29 8, -32 -1 C-21 -3, -11 2, -6 12 Z" fill="#7E94CE" opacity="0.8" />
+
+            <path d="M2 10 C8 2, 10 -8, 2 -16 C-4 -8, -2 2, 2 10 Z" fill="#D7A4B5" />
+            <path d="M4 11 C14 7, 21 -1, 18 -11 C9 -10, 4 -2, 4 11 Z" fill="#D7A4B5" opacity="0.9" />
+            <path d="M6 12 C18 13, 29 8, 32 -1 C21 -3, 11 2, 6 12 Z" fill="#D7A4B5" opacity="0.8" />
+          </g>
+
+          <!-- Letras grandes serif 'A&C' en azul marino profundo (#120C44) -->
+          <text
+            x="124"
+            y="136"
+            text-anchor="middle"
+            fill="#120C44"
+            font-family="'Playfair Display', Georgia, 'Times New Roman', serif"
+            font-size="64"
+            font-weight="700"
+            letter-spacing="1"
+          >A&amp;C</text>
+
+          <!-- Texto cursivo elegante 'Regalos y Novedades' debajo en azul marino profundo (#120C44) -->
+          <text
+            x="130"
+            y="168"
+            text-anchor="middle"
+            fill="#120C44"
+            font-family="'Dancing Script', 'Brush Script MT', cursive"
+            font-size="22"
+            font-weight="600"
+          >Regalos y Novedades</text>
+        </svg>
+      `;
+    }
+
+    // Renderiza el logotipo referenciando 'logo_A&C.png' con respaldo automático al SVG
+    function renderBrandLogo(containerId, showHintIfMissing = false) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const hintEl = showHintIfMissing ? document.getElementById('logo-path-hint') : null;
+
+      el.innerHTML = `
+        <img
+          src="logo_A&C.png"
+          alt="Regalos y Novedades A&C"
+          class="w-full h-full object-contain rounded-lg"
+        />
+      `;
+      const img = el.querySelector('img');
+      if (img) {
+        img.addEventListener('error', () => {
+          el.innerHTML = getLogoSVG();
+          if (hintEl) hintEl.classList.remove('hidden');
+        }, { once: true });
+      }
+    }
+
+    // =========================================================================
+    // SONIDOS SUTILES CON WEB AUDIO API (SIN ARCHIVOS EXTERNOS)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!soundEnabled) return null;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(freq, duration = 0.08, type = 'sine', gainPeak = 0.06, delay = 0) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    // Clic ligero al cambiar de pestaña o interacción suave
+    function playClickSound() {
+      playTone(540, 0.045, 'triangle', 0.035, 0);
+    }
+
+    // Sonido suave al agregar un artículo
+    function playAddSound() {
+      playTone(587.33, 0.07, 'sine', 0.05, 0);      // D5
+      playTone(880.00, 0.09, 'sine', 0.045, 0.055); // A5
+    }
+
+    // Campanilla / acorde agradable al registrar venta o abono
+    function playSuccessChime() {
+      playTone(523.25, 0.16, 'triangle', 0.06, 0);     // C5
+      playTone(659.25, 0.18, 'triangle', 0.06, 0.08);  // E5
+      playTone(783.99, 0.26, 'sine', 0.065, 0.16);   // G5
+      playTone(1046.50, 0.34, 'sine', 0.05, 0.24);   // C6
+    }
+
+    // Tono de alerta suave al borrar / reiniciar
+    function playAlertSound() {
+      playTone(392.00, 0.14, 'sine', 0.05, 0);     // G4
+      playTone(311.13, 0.20, 'sine', 0.05, 0.12);  // Eb4
+    }
+
+    // Utilidades de formato
+    const fmtMoney = (n) => new Intl.NumberFormat('es-MX', {
+      style: 'currency',
+      currency: 'MXN',
+      minimumFractionDigits: 2
+    }).format(Number(n) || 0);
+
+    const getTodayISO = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    const getCurrentTime = () => {
+      const d = new Date();
+      return d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    };
+
+    const offsetISO = (days) => {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    const fmtDate = (iso) => {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      if (!y || !m || !d) return iso;
+      return new Date(Number(y), Number(m) - 1, Number(d)).toLocaleDateString('es-MX', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    };
+
+    const esc = (str) => String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+
+    const uid = (prefix = 'id') => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+
+    // Convierte texto a mayúsculas preservando acentos y caracteres en español
+    const toUpper = (str) => String(str || '').toLocaleUpperCase('es-MX');
+
+    // Aplica conversión automática a mayúsculas mientras se escribe en campos de texto
+    function activarMayusculasEnInputs() {
+      const selectores = 'input[type="text"], input[type="search"], textarea, #cli-lugar, #rapido-cli-lugar';
+      document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el || !el.matches || !el.matches(selectores)) return;
+        const start = el.selectionStart;
+        const end = el.selectionEnd;
+        const upperVal = toUpper(el.value);
+        if (el.value !== upperVal) {
+          el.value = upperVal;
+          if (typeof start === 'number' && typeof end === 'number') {
+            el.setSelectionRange(start, end);
+          }
+        }
+      });
+    }
+
+    // Estado inicial COMPLETAMENTE VACÍO (sin ejemplos precargados)
+    let state = {
+      clientes: [],
+      ventas: [],
+      abonos: [],
+      activeTab: 'clientes',
+      // Clientes
+      busquedaClientes: '',
+      // Registrar Venta
+      ventaClienteId: 'publico',
+      comboOpen: false,
+      comboFiltro: '',
+      articulosVenta: [],
+      tipoPago: 'contado',
+      // Abonos
+      busquedaAbonos: '',
+      filtroAbonos: 'pendientes',
+      // Reporte
+      periodoReporte: 'todo'
+    };
+
+    // Obtiene los abonos asociados a una venta (soporta abonos en state.abonos o embebidos)
+    function getAbonosDeVenta(venta) {
+      const desdeArreglo = state.abonos.filter((a) => a.ventaId === venta.id);
+      if (desdeArreglo.length > 0) return desdeArreglo;
+      return venta.abonos || [];
+    }
+
+    // Cálculos auxiliares
+    function getVentaResumen(venta) {
+      const total = Number(venta.total) || 0;
+      const abonosVenta = getAbonosDeVenta(venta);
+      const pagado = abonosVenta.reduce((acc, a) => acc + (Number(a.monto) || 0), 0);
+      const saldo = Math.max(0, Number((total - pagado).toFixed(2)));
+      const liquidada = saldo <= 0.009;
+      return { total, pagado, saldo, liquidada, abonos: abonosVenta };
+    }
+
+    function getClienteResumen(clienteId) {
+      const compras = state.ventas.filter((v) => v.clienteId === clienteId);
+      let totalComprado = 0;
+      let totalAbonado = 0;
+      let saldoActual = 0;
+
+      compras.forEach((v) => {
+        const r = getVentaResumen(v);
+        totalComprado += r.total;
+        totalAbonado += r.pagado;
+        if (v.tipo === 'credito') {
+          saldoActual += r.saldo;
+        }
+      });
+
+      return {
+        compras,
+        totalComprado: Number(totalComprado.toFixed(2)),
+        totalAbonado: Number(totalAbonado.toFixed(2)),
+        saldoActual: Number(saldoActual.toFixed(2))
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          clientes: state.clientes,
+          ventas: state.ventas,
+          abonos: state.abonos
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.clientes)) state.clientes = parsed.clientes;
+        if (Array.isArray(parsed.ventas)) state.ventas = parsed.ventas;
+        if (Array.isArray(parsed.abonos)) state.abonos = parsed.abonos;
+      } catch (e) {}
+    }
+
+    // Notificaciones flotantes profesionales en pantalla
+    function showToast(mensaje, tipo = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const mensajeUpper = toUpper(mensaje);
+      const div = document.createElement('div');
+
+      const config = tipo === 'error'
+        ? {
+            classes: 'bg-[#FFF5F8]/95 dark:bg-[#2A1724]/95 text-[#15103D] dark:text-[#F6D7DF] border-[#B56B88] dark:border-[#E29AB5]',
+            badgeClasses: 'bg-[#F6D7DF] dark:bg-[#47253B] text-[#15103D] dark:text-[#F6D7DF] border border-[#B56B88]/40',
+            icono: '⚠️',
+            etiqueta: 'AVISO'
+          }
+        : tipo === 'info'
+          ? {
+              classes: 'bg-[#F4F7FF]/95 dark:bg-[#192038]/95 text-[#15103D] dark:text-[#F3F4F8] border-[#5B76C4] dark:border-[#8FA6FF]',
+              badgeClasses: 'bg-[#5B76C4]/15 dark:bg-[#8FA6FF]/20 text-[#15103D] dark:text-[#8FA6FF] border border-[#5B76C4]/35',
+              icono: 'ℹ️',
+              etiqueta: 'INFORMACIÓN'
+            }
+          : {
+              classes: 'bg-white/95 dark:bg-[#171A26]/95 text-[#15103D] dark:text-[#F3F4F8] border-[#1D1652] dark:border-[#8FA6FF]',
+              badgeClasses: 'bg-[#F6D7DF] dark:bg-[#8FA6FF]/20 text-[#15103D] dark:text-[#8FA6FF] border border-[#E29AB5]/50',
+              icono: '✓',
+              etiqueta: 'CONFIRMADO'
+            };
+
+      div.className = `toast-card pointer-events-auto flex items-start gap-3 px-4 py-3.5 rounded-2xl border-2 shadow-xl ${config.classes}`;
+      div.setAttribute('role', 'status');
+      div.setAttribute('aria-live', 'polite');
+
+      div.innerHTML = `
+        <div class="w-9 h-9 rounded-xl ${config.badgeClasses} flex items-center justify-center text-sm font-extrabold shrink-0 mt-0.5">
+          ${config.icono}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 mb-0.5">
+            <span class="w-4 h-4 rounded-xs bg-white p-0.5 overflow-hidden inline-flex items-center justify-center border border-[#E5DCE2] shrink-0">${getLogoSVG()}</span>
+            <span class="text-[10px] font-extrabold tracking-wider uppercase text-[#5B76C4] dark:text-[#8FA6FF]">REGALOS Y NOVEDADES A&amp;C · ${config.etiqueta}</span>
+          </div>
+          <p class="text-xs sm:text-sm font-extrabold leading-snug break-words">${esc(mensajeUpper)}</p>
+        </div>
+        <button
+          type="button"
+          aria-label="Cerrar notificación"
+          class="text-xs font-extrabold opacity-70 hover:opacity-100 px-1.5 py-0.5 rounded-lg cursor-pointer shrink-0"
+        >✕</button>
+      `;
+
+      const cerrarToast = () => {
+        div.style.opacity = '0';
+        div.style.transform = 'translateY(-6px)';
+        setTimeout(() => div.remove(), 200);
+      };
+
+      div.querySelector('button').addEventListener('click', cerrarToast);
+      container.appendChild(div);
+
+      setTimeout(cerrarToast, 3600);
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    // Navegación entre las 4 pestañas
+    function switchTab(tabName) {
+      playClickSound();
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-view').forEach((sec) => {
+        sec.classList.toggle('hidden', sec.id !== `view-${tabName}`);
+      });
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab flex items-center justify-center gap-2 py-2.5 sm:py-3 px-3 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-[#1D1652] dark:bg-[#8FA6FF] text-white dark:text-[#0F111A] border-[#1D1652] dark:border-[#8FA6FF] shadow-2xs'
+          : 'nav-tab flex items-center justify-center gap-2 py-2.5 sm:py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-[#FAF7F8] hover:bg-[#F6D7DF]/50 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] border-[#E5DCE2] dark:border-[#2C324B]';
+      });
+      renderAll();
+    }
+
+    // =========================================================================
+    // SECCIÓN 1: 1. CLIENTES
+    // =========================================================================
+    function handleGuardarCliente(e) {
+      e.preventDefault();
+      const nombre = toUpper(document.getElementById('cli-nombre').value.trim());
+      const lugar = toUpper(document.getElementById('cli-lugar').value.trim()) || 'CORUPO';
+      const telefono = document.getElementById('cli-telefono').value.trim();
+      const nota = toUpper(document.getElementById('cli-nota').value.trim());
+
+      if (!nombre) {
+        showToast('Por favor escribe el nombre completo del cliente.', 'error');
+        return;
+      }
+
+      const duplicado = state.clientes.find((c) => c.nombre.toLowerCase() === nombre.toLowerCase());
+      if (duplicado) {
+        showToast(`El cliente "${duplicado.nombre}" ya existe en tu directorio.`, 'info');
+        abrirExpedienteCliente(duplicado.id);
+        return;
+      }
+
+      const nuevo = {
+        id: uid('cli'),
+        nombre,
+        lugar,
+        telefono,
+        nota
+      };
+
+      state.clientes.unshift(nuevo);
+      saveState();
+
+      document.getElementById('form-alta-cliente').reset();
+      document.getElementById('cli-lugar').value = 'CORUPO';
+
+      renderAll();
+      playSuccessChime();
+      showToast(`Cliente "${nuevo.nombre}" guardado correctamente.`, 'success');
+    }
+
+    function renderClientesView() {
+      document.getElementById('total-clientes-count').textContent = state.clientes.length;
+      const q = state.busquedaClientes.trim().toLowerCase();
+
+      const filtrados = state.clientes.filter((c) => {
+        if (!q) return true;
+        return (c.nombre || '').toLowerCase().includes(q)
+          || (c.lugar || '').toLowerCase().includes(q)
+          || (c.telefono || '').toLowerCase().includes(q)
+          || (c.nota || '').toLowerCase().includes(q);
+      });
+
+      const container = document.getElementById('lista-clientes-cards');
+
+      if (state.clientes.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-[#E29AB5] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436]/60 py-10 px-5 text-center space-y-2">
+            <p class="text-base font-extrabold text-[#15103D] dark:text-[#F3F4F8]">Aún no tienes clientes registrados</p>
+            <p class="text-xs sm:text-sm text-[#544E78] dark:text-[#A4ACC4] max-w-md mx-auto">
+              Registra tu primer cliente usando el formulario de registro (con lugar en <strong>Corupo</strong> por defecto) para llevar su historial de compras y créditos.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtrados.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-dashed border-[#E5DCE2] dark:border-[#2C324B] py-8 px-4 text-center">
+            <p class="text-sm font-bold text-[#15103D] dark:text-[#F3F4F8]">No se encontraron coincidencias</p>
+            <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] mt-1">Intenta buscar con otro nombre o localidad.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtrados.map((c) => {
+        const res = getClienteResumen(c.id);
+        const debe = res.saldoActual > 0;
+        return `
+          <button
+            type="button"
+            onclick="abrirExpedienteCliente('${c.id}')"
+            class="w-full text-left p-4 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8]/80 hover:bg-[#F6D7DF]/45 dark:bg-[#1F2436]/75 dark:hover:bg-[#282E45] hover:border-[#5B76C4] dark:hover:border-[#8FA6FF] transition cursor-pointer flex items-center justify-between gap-3"
+          >
+            <div class="min-w-0">
+              <p class="text-base font-extrabold text-[#15103D] dark:text-[#F3F4F8] truncate">${esc(c.nombre)}</p>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#544E78] dark:text-[#A4ACC4] mt-1">
+                <span>📍 ${esc(c.lugar || 'Corupo')}</span>
+                ${c.telefono ? `<span>📞 ${esc(c.telefono)}</span>` : ''}
+                ${c.nota ? `<span class="italic truncate max-w-[200px]">📝 ${esc(c.nota)}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="shrink-0 flex items-center gap-2">
+              ${debe
+                ? `<span class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#F6D7DF] dark:bg-[#3D2537] text-[#15103D] dark:text-[#F6D7DF] border border-[#B56B88] dark:border-[#E29AB5]">
+                     Debe: ${fmtMoney(res.saldoActual)}
+                   </span>`
+                : `<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#5B76C4]/15 dark:bg-[#8FA6FF]/15 text-[#15103D] dark:text-[#8FA6FF] border border-[#5B76C4]/35 dark:border-[#8FA6FF]/35">
+                     Al corriente
+                   </span>`
+              }
+              <button
+                type="button"
+                onclick="event.stopPropagation(); abrirNotaCuentaCliente('${c.id}')"
+                title="Enviar reporte del cliente por WhatsApp con logo"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#F6D7DF]/60 dark:bg-[#171A26] dark:hover:bg-[#282E45] border border-[#E5DCE2] dark:border-[#2C324B] text-xs font-extrabold text-[#15103D] dark:text-[#F3F4F8] transition cursor-pointer"
+              >
+                <span class="w-4 h-4 rounded-sm overflow-hidden shrink-0 inline-block">${getLogoSVG()}</span>
+                <span class="hidden sm:inline">WhatsApp</span>
+              </button>
+              <span class="text-[#5B76C4] dark:text-[#8FA6FF] text-base font-bold">›</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function abrirExpedienteCliente(clienteId) {
+      const cli = state.clientes.find((c) => c.id === clienteId);
+      if (!cli) return;
+      const res = getClienteResumen(cli.id);
+
+      const historialHTML = res.compras.length === 0
+        ? `<p class="text-sm text-[#544E78] dark:text-[#A4ACC4] py-4 text-center">Este cliente todavía no tiene compras registradas.</p>`
+        : `<div class="space-y-3 max-h-60 overflow-y-auto pr-1">
+             ${res.compras.map((v) => {
+               const r = getVentaResumen(v);
+               const detalle = (v.items || []).map((i) => `${i.cantidad}x ${i.descripcion}`).join(', ');
+               return `
+                 <div class="p-3.5 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] space-y-2">
+                   <div class="flex items-start justify-between gap-2">
+                     <div>
+                       <p class="text-sm font-bold text-[#15103D] dark:text-[#F3F4F8]">${esc(detalle)}</p>
+                       <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] mt-0.5">${fmtDate(v.fecha)} · ${v.tipo === 'contado' ? 'Contado' : 'Crédito'}</p>
+                     </div>
+                     <div class="text-right shrink-0">
+                       <p class="text-sm font-extrabold text-[#15103D] dark:text-[#F3F4F8]">${fmtMoney(r.total)}</p>
+                       ${v.tipo === 'credito'
+                         ? (r.liquidada
+                             ? `<span class="text-[11px] font-bold text-[#5B76C4] dark:text-[#8FA6FF]">Liquidada</span>`
+                             : `<span class="text-[11px] font-extrabold text-[#B56B88] dark:text-[#E29AB5]">Debe ${fmtMoney(r.saldo)}</span>`)
+                         : ''
+                       }
+                     </div>
+                   </div>
+                   ${r.abonos.length > 0 ? `
+                     <div class="pt-2 border-t border-[#E5DCE2] dark:border-[#2C324B] space-y-1">
+                       ${r.abonos.map((a) => `
+                         <div class="flex justify-between text-xs text-[#544E78] dark:text-[#A4ACC4]">
+                           <span>${fmtDate(a.fecha)} · ${esc(a.nota || 'Abono')}</span>
+                           <span class="font-bold text-[#5B76C4] dark:text-[#8FA6FF]">+${fmtMoney(a.monto)}</span>
+                         </div>
+                       `).join('')}
+                     </div>
+                   ` : ''}
+                 </div>
+               `;
+             }).join('')}
+           </div>`;
+
+      openModal(`
+        <div id="expediente-printable">
+          <div class="flex items-start justify-between gap-3 border-b border-[#E5DCE2] dark:border-[#2C324B] pb-4 mb-4">
+            <div class="flex items-center gap-3.5">
+              <div onclick="activarLuzLogo(this)" class="brand-logo-interactive w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-white dark:bg-[#1F2436] border-2 border-[#E5DCE2] dark:border-[#2C324B] p-1.5 shadow-sm">
+                ${getLogoSVG()}
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#5B76C4] dark:text-[#8FA6FF]">Expediente del Cliente</span>
+                <h3 class="text-xl font-extrabold text-[#15103D] dark:text-[#F3F4F8]">${esc(cli.nombre)}</h3>
+                <p class="text-xs sm:text-sm text-[#544E78] dark:text-[#A4ACC4] mt-0.5">
+                  📍 ${esc(cli.lugar || 'Corupo')}${cli.telefono ? ` · 📞 ${esc(cli.telefono)}` : ''}
+                </p>
+                ${cli.nota ? `<p class="text-xs italic text-[#544E78] dark:text-[#A4ACC4] mt-0.5">📝 ${esc(cli.nota)}</p>` : ''}
+              </div>
+            </div>
+            <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-[#F6D7DF]/50 dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] cursor-pointer no-print">✕</button>
+          </div>
+
+          <!-- Resumen de totales -->
+          <div class="grid grid-cols-3 gap-2.5 mb-5">
+            <div class="p-3 rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] border border-[#E5DCE2] dark:border-[#2C324B]">
+              <span class="block text-[11px] font-bold text-[#544E78] dark:text-[#A4ACC4]">Comprado</span>
+              <span class="text-base sm:text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">${fmtMoney(res.totalComprado)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#5B76C4]/15 dark:bg-[#8FA6FF]/15 border border-[#5B76C4]/35 dark:border-[#8FA6FF]/35">
+              <span class="block text-[11px] font-bold text-[#15103D] dark:text-[#F3F4F8]">Abonado</span>
+              <span class="text-base sm:text-lg font-extrabold text-[#5B76C4] dark:text-[#8FA6FF]">${fmtMoney(res.totalAbonado)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F6D7DF]/60 dark:bg-[#3D2537] border border-[#B56B88] dark:border-[#E29AB5]">
+              <span class="block text-[11px] font-bold text-[#15103D] dark:text-[#F6D7DF]">Debe hoy</span>
+              <span class="text-base sm:text-lg font-extrabold text-[#15103D] dark:text-[#F6D7DF]">${fmtMoney(res.saldoActual)}</span>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#544E78] dark:text-[#A4ACC4] mb-2.5">Historial de Compras y Abonos</h4>
+            ${historialHTML}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 no-print">
+          <button
+            type="button"
+            onclick="hacerVentaDesdeExpediente('${cli.id}')"
+            class="flex-1 min-w-[150px] py-3 px-4 rounded-xl bg-[#1D1652] hover:bg-[#15103D] dark:bg-[#8FA6FF] dark:hover:bg-[#7A94F5] text-white dark:text-[#0F111A] font-extrabold text-xs sm:text-sm cursor-pointer"
+          >
+            🛍️ Hacerle una venta
+          </button>
+          <button
+            type="button"
+            onclick="abrirNotaCuentaCliente('${cli.id}')"
+            class="inline-flex items-center justify-center gap-1.5 py-3 px-3.5 rounded-xl bg-[#5B76C4] hover:bg-[#4B65B3] text-white font-extrabold text-xs sm:text-sm cursor-pointer"
+          >
+            <span class="w-4 h-4 rounded-xs bg-white p-0.5 overflow-hidden shrink-0 inline-flex items-center justify-center">${getLogoSVG()}</span>
+            <span>WhatsApp</span>
+          </button>
+          <button
+            type="button"
+            onclick="imprimirExpedienteCliente('${cli.id}')"
+            class="py-3 px-3.5 rounded-xl bg-[#F6D7DF] hover:bg-[#EBBFC9] text-[#15103D] font-extrabold text-xs sm:text-sm cursor-pointer"
+          >
+            🖨️ Imprimir Formato
+          </button>
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="py-3 px-3.5 rounded-xl bg-[#FAF7F8] hover:bg-[#E5DCE2] dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] font-bold text-xs sm:text-sm cursor-pointer"
+          >
+            Cerrar
+          </button>
+        </div>
+      `);
+    }
+
+    function imprimirExpedienteCliente(clienteId) {
+      const cli = state.clientes.find((c) => c.id === clienteId);
+      if (!cli) return;
+      const res = getClienteResumen(cli.id);
+      const zone = document.getElementById('ticket-print-zone');
+      zone.innerHTML = `
+        <div style="border:1.5px solid #15103D; border-radius:8px; padding:10px; background:#FFFFFF; color:#15103D; text-transform:uppercase;">
+          <div style="text-align:center; border-bottom:1.5px solid #15103D; padding-bottom:8px; margin-bottom:8px;">
+            <div style="width:68px; height:68px; margin:0 auto 5px;">${getLogoSVG()}</div>
+            <div style="font-size:13px; font-weight:800; letter-spacing:0.4px;">REGALOS Y NOVEDADES A&amp;C</div>
+            <div style="font-size:10px; font-weight:700; color:#5B76C4;">FORMATO OFICIAL DE ESTADO DE CUENTA Y DEUDA</div>
+            <div style="font-size:9.5px; color:#544E78; margin-top:2px;">EMITIDO: ${esc(toUpper(fmtDate(getTodayISO())))} · ${esc(toUpper(getCurrentTime()))}</div>
+          </div>
+
+          <div style="background:#FAF7F8; border:1px solid #E5DCE2; border-radius:6px; padding:6px 8px; margin-bottom:8px; font-size:10.5px;">
+            <div><strong>CLIENTE:</strong> ${esc(toUpper(cli.nombre))}</div>
+            <div><strong>LUGAR:</strong> ${esc(toUpper(cli.lugar || 'CORUPO'))}</div>
+            ${cli.telefono ? `<div><strong>TELÉFONO:</strong> ${esc(toUpper(cli.telefono))}</div>` : ''}
+            ${cli.nota ? `<div><strong>NOTA:</strong> ${esc(toUpper(cli.nota))}</div>` : ''}
+          </div>
+
+          <div style="margin-bottom:8px;">
+            <div style="font-size:10px; font-weight:800; border-bottom:1px dashed #15103D; padding-bottom:3px; margin-bottom:5px;">
+              DETALLE DE COMPRAS Y ABONOS
+            </div>
+            ${res.compras.length === 0
+              ? `<div style="font-size:10px; color:#544E78; padding:4px 0;">SIN COMPRAS REGISTRADAS A LA FECHA.</div>`
+              : res.compras.map((v, idx) => {
+                  const r = getVentaResumen(v);
+                  const itemsHtml = (v.items || []).map((i) => `
+                    <div style="display:flex; justify-content:space-between; gap:6px; font-size:10px;">
+                      <span>${i.cantidad}X ${esc(toUpper(i.descripcion))} (${fmtMoney(i.precio)} C/U)</span>
+                      <span style="white-space:nowrap; font-weight:700;">${fmtMoney(i.cantidad * i.precio)}</span>
+                    </div>
+                  `).join('');
+                  const abonosHtml = r.abonos.length > 0
+                    ? `<div style="margin-top:3px; padding-left:6px; border-left:2px solid #5B76C4; font-size:9.5px; color:#544E78;">
+                        ${r.abonos.map((a) => `<div>ABONO ${esc(toUpper(fmtDate(a.fecha)))} (${esc(toUpper(a.nota || 'ABONO'))}): <strong>+${fmtMoney(a.monto)}</strong></div>`).join('')}
+                       </div>`
+                    : '';
+                  return `
+                    <div style="margin-bottom:7px; padding-bottom:6px; border-bottom:1px dashed #E5DCE2;">
+                      <div style="font-size:10px; font-weight:800;">
+                        COMPRA #${idx + 1} · FOLIO #${esc(toUpper(v.folio || 'S/N'))} · ${esc(toUpper(fmtDate(v.fecha)))} (${v.tipo === 'contado' ? 'CONTADO' : 'CRÉDITO'})
+                      </div>
+                      ${itemsHtml}
+                      ${abonosHtml}
+                      <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:700; margin-top:3px;">
+                        <span>TOTAL COMPRA: ${fmtMoney(r.total)}</span>
+                        <span>PAGADO: ${fmtMoney(r.pagado)}</span>
+                      </div>
+                      <div style="font-size:10.5px; font-weight:800; color:${r.saldo > 0 ? '#B56B88' : '#15103D'};">
+                        DEUDA DE ESTA COMPRA: ${fmtMoney(r.saldo)}
+                      </div>
+                    </div>
+                  `;
+                }).join('')
+            }
+          </div>
+
+          <div style="background:#F6D7DF; border:1px solid #B56B88; border-radius:6px; padding:7px 8px; font-size:10.5px;">
+            <div style="display:flex; justify-content:space-between;"><span>TOTAL COMPRADO:</span><strong>${fmtMoney(res.totalComprado)}</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>TOTAL ABONADO:</span><strong>${fmtMoney(res.totalAbonado)}</strong></div>
+            <div style="display:flex; justify-content:space-between; border-top:1px solid #B56B88; margin-top:4px; padding-top:4px; font-size:12px;">
+              <strong>DEUDA PENDIENTE TOTAL:</strong>
+              <strong>${fmtMoney(res.saldoActual)}</strong>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-top:8px; font-size:9.5px; font-weight:700;">
+            ¡GRACIAS POR SU PREFERENCIA!<br/>
+            REGALOS Y NOVEDADES A&amp;C
+          </div>
+        </div>
+      `;
+      document.body.classList.add('printing-ticket');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-ticket'), 400);
+    }
+
+    function enviarEstadoCuentaWhatsApp(clienteId) {
+      const cli = state.clientes.find((c) => c.id === clienteId);
+      if (!cli) return;
+      const res = getClienteResumen(cli.id);
+      const tel = (cli.telefono || '').replace(/\D/g, '');
+      const msg = construirTextoNotaCuentaCliente(cli, res);
+      const url = tel ? `https://wa.me/52${tel}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    // Construye un formato formal y detallado en mayúsculas con compras, abonos y deuda para WhatsApp
+    function construirTextoNotaCuentaCliente(cli, res) {
+      const lineasCompras = res.compras.length === 0
+        ? '• SIN COMPRAS REGISTRADAS A LA FECHA.'
+        : res.compras.map((v, idx) => {
+            const r = getVentaResumen(v);
+            const articulos = (v.items || []).map((i) => `${i.cantidad}X ${toUpper(i.descripcion)} (${fmtMoney(i.precio)})`).join(', ');
+            const modalidad = v.tipo === 'credito' ? 'CRÉDITO' : 'CONTADO';
+            const estadoDeuda = v.tipo === 'credito'
+              ? (r.liquidada ? 'LIQUIDADA ($0.00)' : `DEUDA: ${fmtMoney(r.saldo)}`)
+              : 'PAGADA DE CONTADO';
+            const abonosLinea = r.abonos.length > 0
+              ? `\n  ABONOS: ${r.abonos.map((a) => `${toUpper(fmtDate(a.fecha))} +${fmtMoney(a.monto)}`).join(' | ')}`
+              : '';
+            return [
+              `*COMPRA #${idx + 1} (${toUpper(fmtDate(v.fecha))} · ${modalidad})*`,
+              `  ARTÍCULOS: ${articulos}`,
+              `  TOTAL COMPRA: ${fmtMoney(r.total)} · PAGADO: ${fmtMoney(r.pagado)}`,
+              `  ESTADO: *${estadoDeuda}*${abonosLinea}`
+            ].join('\n');
+          }).join('\n\n');
+
+      return [
+        `🌸 *REGALOS Y NOVEDADES A&C* 🌸`,
+        `📄 *FORMATO FORMAL DE COMPRA Y DEUDA*`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `FECHA DE EMISIÓN: *${toUpper(fmtDate(getTodayISO()))} · ${toUpper(getCurrentTime())}*`,
+        `CLIENTE: *${toUpper(cli.nombre)}*`,
+        `LUGAR: *${toUpper(cli.lugar || 'CORUPO')}*${cli.telefono ? `\nTELÉFONO: *${toUpper(cli.telefono)}*` : ''}`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `*DETALLE DE COMPRAS:*`,
+        lineasCompras,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `TOTAL COMPRADO: *${fmtMoney(res.totalComprado)}*`,
+        `TOTAL ABONADO: *${fmtMoney(res.totalAbonado)}*`,
+        `💰 *DEUDA PENDIENTE ACTUAL: ${fmtMoney(res.saldoActual)}*`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `¡GRACIAS POR SU PREFERENCIA!`,
+        `*REGALOS Y NOVEDADES A&C*`
+      ].join('\n');
+    }
+
+    // Genera una imagen JPG formal con el logotipo A&C, detalle de compra, abonos y deuda del cliente
+    function generarImagenReporteCliente(cli, res) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 760;
+        canvas.height = 1040;
+        const ctx = canvas.getContext('2d');
+
+        // Fondo claro editorial A&C
+        ctx.fillStyle = '#FAF7F8';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Marco formal del formato
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(32, 32, canvas.width - 64, canvas.height - 64);
+        ctx.strokeStyle = '#15103D';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+
+        const finalizarDibujo = () => {
+          ctx.fillStyle = '#15103D';
+          ctx.font = 'bold 26px Inter, sans-serif';
+          ctx.fillText('REGALOS Y NOVEDADES A&C', 176, 84);
+
+          ctx.fillStyle = '#5B76C4';
+          ctx.font = 'bold 14px Inter, sans-serif';
+          ctx.fillText('FORMATO FORMAL DE DETALLE DE COMPRA Y DEUDA', 176, 110);
+
+          ctx.fillStyle = '#544E78';
+          ctx.font = 'bold 13px Inter, sans-serif';
+          ctx.fillText(`EMITIDO: ${toUpper(fmtDate(getTodayISO()))} · ${toUpper(getCurrentTime())}`, 176, 134);
+
+          // Línea divisoria formal
+          ctx.strokeStyle = '#15103D';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(56, 162);
+          ctx.lineTo(canvas.width - 56, 162);
+          ctx.stroke();
+
+          // Datos formales del cliente
+          ctx.fillStyle = '#15103D';
+          ctx.font = 'bold 21px Inter, sans-serif';
+          ctx.fillText(`CLIENTE: ${toUpper(cli.nombre)}`, 56, 196);
+
+          ctx.fillStyle = '#544E78';
+          ctx.font = 'bold 15px Inter, sans-serif';
+          ctx.fillText(`LUGAR: ${toUpper(cli.lugar || 'CORUPO')}${cli.telefono ? `   |   TEL: ${toUpper(cli.telefono)}` : ''}`, 56, 222);
+
+          // Resumen en 3 cajas (Comprado, Abonado, Deuda Actual)
+          const cajas = [
+            { label: 'TOTAL COMPRADO', val: fmtMoney(res.totalComprado), bg: '#FAF7F8', border: '#E5DCE2', color: '#15103D' },
+            { label: 'TOTAL ABONADO', val: fmtMoney(res.totalAbonado), bg: '#EEF2FC', border: '#7E94CE', color: '#15103D' },
+            { label: 'DEUDA PENDIENTE', val: fmtMoney(res.saldoActual), bg: '#F6D7DF', border: '#B56B88', color: '#15103D' }
+          ];
+          const boxW = (canvas.width - 144) / 3;
+          cajas.forEach((b, idx) => {
+            const x = 56 + idx * (boxW + 16);
+            const y = 246;
+            ctx.fillStyle = b.bg;
+            ctx.fillRect(x, y, boxW, 84);
+            ctx.strokeStyle = b.border;
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(x, y, boxW, 84);
+
+            ctx.fillStyle = '#544E78';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.fillText(b.label, x + 14, y + 26);
+
+            ctx.fillStyle = b.color;
+            ctx.font = 'bold 20px Inter, sans-serif';
+            ctx.fillText(b.val, x + 14, y + 60);
+          });
+
+          // Detalle formal de compras y deuda
+          ctx.fillStyle = '#15103D';
+          ctx.font = 'bold 15px Inter, sans-serif';
+          ctx.fillText('DETALLE DE COMPRAS Y ESTADO DE DEUDA', 56, 366);
+
+          let cursorY = 396;
+          if (res.compras.length === 0) {
+            ctx.fillStyle = '#544E78';
+            ctx.font = 'bold 14px Inter, sans-serif';
+            ctx.fillText('• SIN COMPRAS REGISTRADAS A LA FECHA.', 56, cursorY);
+          } else {
+            res.compras.slice(0, 6).forEach((v, idx) => {
+              const r = getVentaResumen(v);
+              const itemsTxt = (v.items || []).map((i) => `${i.cantidad}X ${toUpper(i.descripcion)}`).join(', ');
+              const estadoTxt = v.tipo === 'credito'
+                ? (r.liquidada ? 'LIQUIDADA ($0.00)' : `DEUDA: ${fmtMoney(r.saldo)}`)
+                : 'PAGADA DE CONTADO';
+
+              ctx.fillStyle = '#15103D';
+              ctx.font = 'bold 14px Inter, sans-serif';
+              ctx.fillText(`COMPRA #${idx + 1} (${toUpper(fmtDate(v.fecha))} · ${v.tipo === 'credito' ? 'CRÉDITO' : 'CONTADO'})`, 56, cursorY);
+
+              ctx.fillStyle = '#544E78';
+              ctx.font = '13px Inter, sans-serif';
+              ctx.fillText(`ARTÍCULOS: ${itemsTxt.slice(0, 62)}`, 68, cursorY + 20);
+
+              ctx.fillStyle = r.saldo > 0 ? '#B56B88' : '#15103D';
+              ctx.font = 'bold 13px Inter, sans-serif';
+              ctx.fillText(`TOTAL: ${fmtMoney(r.total)}  |  PAGADO: ${fmtMoney(r.pagado)}  |  ${estadoTxt}`, 68, cursorY + 40);
+              cursorY += 68;
+            });
+          }
+
+          // Pie formal con logotipo
+          ctx.strokeStyle = '#E5DCE2';
+          ctx.beginPath();
+          ctx.moveTo(56, canvas.height - 86);
+          ctx.lineTo(canvas.width - 56, canvas.height - 86);
+          ctx.stroke();
+
+          ctx.fillStyle = '#15103D';
+          ctx.font = 'bold 14px Inter, sans-serif';
+          ctx.fillText('¡GRACIAS POR SU PREFERENCIA! · REGALOS Y NOVEDADES A&C', 56, canvas.height - 56);
+
+          canvas.toBlob((blob) => resolve({ blob, dataUrl: canvas.toDataURL('image/jpeg', 0.92) }), 'image/jpeg', 0.92);
+        };
+
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 54, 48, 102, 102);
+          finalizarDibujo();
+        };
+        img.onerror = () => {
+          const svgBlob = new Blob([getLogoSVG()], { type: 'image/svg+xml;charset=utf-8' });
+          const svgUrl = URL.createObjectURL(svgBlob);
+          const svgImg = new Image();
+          svgImg.onload = () => {
+            ctx.drawImage(svgImg, 54, 48, 102, 102);
+            URL.revokeObjectURL(svgUrl);
+            finalizarDibujo();
+          };
+          svgImg.onerror = () => finalizarDibujo();
+          svgImg.src = svgUrl;
+        };
+        img.src = 'logo_A&C.png';
+      });
+    }
+
+    // Abre vista previa editable del Reporte del Cliente con logo para enviar por WhatsApp
+    function abrirNotaCuentaCliente(clienteId) {
+      const cli = state.clientes.find((c) => c.id === clienteId);
+      if (!cli) return;
+      const res = getClienteResumen(cli.id);
+      const textoInicial = construirTextoNotaCuentaCliente(cli, res);
+      const telLimpio = (cli.telefono || '').replace(/\D/g, '');
+
+      openModal(`
+        <div class="flex items-center justify-between border-b border-[#E5DCE2] dark:border-[#2C324B] pb-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-13 h-13 rounded-xl bg-white dark:bg-[#1F2436] border border-[#E5DCE2] dark:border-[#2C324B] p-1 shrink-0" id="modal-reporte-cli-logo"></div>
+            <div>
+              <h3 class="text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">Reporte del Cliente por WhatsApp</h3>
+              <p class="text-xs text-[#544E78] dark:text-[#A4ACC4]">Con logotipo A&amp;C · ${esc(cli.nombre)} (${esc(cli.lugar || 'Corupo')})</p>
+            </div>
+          </div>
+          <button type="button" onclick="abrirExpedienteCliente('${cli.id}')" class="p-1.5 rounded-lg hover:bg-[#F6D7DF]/50 dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">✕</button>
+        </div>
+
+        <div class="space-y-3 mb-4">
+          <div>
+            <label for="nota-wa-telefono" class="block text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">
+              Número de WhatsApp del cliente (10 dígitos)
+            </label>
+            <input
+              type="tel"
+              id="nota-wa-telefono"
+              value="${esc(telLimpio)}"
+              placeholder="Ej. 4521234567 (déjalo vacío para elegir contacto en WhatsApp)"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-sm font-semibold outline-none focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF]"
+            />
+          </div>
+
+          <div>
+            <label for="nota-wa-texto" class="block text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">
+              Reporte del cliente listo para WhatsApp
+            </label>
+            <textarea
+              id="nota-wa-texto"
+              rows="11"
+              class="w-full px-3.5 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-xs sm:text-sm leading-relaxed outline-none focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF]"
+            >${esc(textoInicial)}</textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            id="btn-enviar-nota-wa"
+            class="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#5B76C4] hover:bg-[#4B65B3] dark:bg-[#8FA6FF] dark:hover:bg-[#7A94F5] text-white dark:text-[#0F111A] font-extrabold text-xs sm:text-sm cursor-pointer"
+          >
+            <span class="w-5 h-5 rounded-sm bg-white p-0.5 overflow-hidden shrink-0 inline-flex items-center justify-center" id="btn-wa-logo-badge"></span>
+            <span>Enviar Reporte por WhatsApp</span>
+          </button>
+          <button
+            type="button"
+            id="btn-descargar-img-reporte"
+            class="py-3 px-3.5 rounded-xl bg-[#F6D7DF] hover:bg-[#EBBFC9] text-[#15103D] font-extrabold text-xs sm:text-sm cursor-pointer"
+          >
+            🖼️ Imagen con Logo
+          </button>
+          <button
+            type="button"
+            id="btn-copiar-nota-wa"
+            class="py-3 px-3.5 rounded-xl bg-[#1D1652] hover:bg-[#15103D] dark:bg-[#252B42] dark:hover:bg-[#2F3654] text-white font-extrabold text-xs sm:text-sm cursor-pointer"
+          >
+            📋 Copiar
+          </button>
+          <button
+            type="button"
+            onclick="abrirExpedienteCliente('${cli.id}')"
+            class="py-3 px-3.5 rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] font-bold text-xs sm:text-sm cursor-pointer"
+          >
+            Volver
+          </button>
+        </div>
+      `);
+
+      renderBrandLogo('modal-reporte-cli-logo', false);
+      renderBrandLogo('btn-wa-logo-badge', false);
+
+      document.getElementById('btn-enviar-nota-wa').addEventListener('click', async () => {
+        const tel = (document.getElementById('nota-wa-telefono').value || '').replace(/\D/g, '');
+        const texto = document.getElementById('nota-wa-texto').value.trim();
+        if (!texto) {
+          showToast('El reporte está vacío.', 'error');
+          return;
+        }
+        playSuccessChime();
+
+        try {
+          const { blob } = await generarImagenReporteCliente(cli, res);
+          const archivo = new File([blob], `reporte-ayc-${cli.nombre.toLowerCase().replace(/\s+/g, '-')}.jpg`, { type: 'image/jpeg' });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+            await navigator.share({
+              title: `Reporte A&C - ${cli.nombre}`,
+              text: texto,
+              files: [archivo]
+            });
+            return;
+          }
+        } catch (e) {}
+
+        const url = tel
+          ? `https://wa.me/52${tel}?text=${encodeURIComponent(texto)}`
+          : `https://wa.me/?text=${encodeURIComponent(texto)}`;
+        window.open(url, '_blank');
+      });
+
+      document.getElementById('btn-descargar-img-reporte').addEventListener('click', async () => {
+        const { dataUrl } = await generarImagenReporteCliente(cli, res);
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `reporte-cliente-ayc-${cli.nombre.toLowerCase().replace(/\s+/g, '-')}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        playClickSound();
+        showToast('Imagen del reporte con logotipo descargada.', 'success');
+      });
+
+      document.getElementById('btn-copiar-nota-wa').addEventListener('click', () => {
+        const area = document.getElementById('nota-wa-texto');
+        area.select();
+        document.execCommand('copy');
+        playClickSound();
+        showToast('Reporte copiado al portapapeles.', 'success');
+      });
+    }
+
+    function hacerVentaDesdeExpediente(clienteId) {
+      state.ventaClienteId = clienteId;
+      closeModal();
+      switchTab('venta');
+      const cli = state.clientes.find((c) => c.id === clienteId);
+      if (cli) {
+        showToast(`Cliente "${cli.nombre}" seleccionado para la venta.`, 'info');
+      }
+    }
+
+    // =========================================================================
+    // SECCIÓN 2: 2. REGISTRAR VENTA (3 PASOS CLAROS)
+    // =========================================================================
+    function toggleComboClientes(force) {
+      state.comboOpen = typeof force === 'boolean' ? force : !state.comboOpen;
+      const menu = document.getElementById('cliente-combo-menu');
+      const btn = document.getElementById('cliente-combo-btn');
+      menu.classList.toggle('hidden', !state.comboOpen);
+      btn.setAttribute('aria-expanded', String(state.comboOpen));
+
+      if (state.comboOpen) {
+        state.comboFiltro = '';
+        const searchInput = document.getElementById('cliente-combo-search');
+        searchInput.value = '';
+        renderComboClientesList();
+        setTimeout(() => searchInput.focus(), 30);
+      }
+    }
+
+    function elegirClienteEnVenta(clienteId) {
+      state.ventaClienteId = clienteId;
+      toggleComboClientes(false);
+      renderVentaView();
+    }
+
+    function renderComboClientesList() {
+      const listEl = document.getElementById('cliente-combo-list');
+      const q = state.comboFiltro.trim().toLowerCase();
+
+      const filtrados = state.clientes.filter((c) => {
+        if (!q) return true;
+        return (c.nombre || '').toLowerCase().includes(q) || (c.lugar || '').toLowerCase().includes(q);
+      });
+
+      const mostrarPublico = !q || 'publico general venta de contado'.includes(q);
+      let html = '';
+
+      if (mostrarPublico) {
+        const activo = state.ventaClienteId === 'publico';
+        html += `
+          <button type="button" onclick="elegirClienteEnVenta('publico')" class="w-full text-left px-4 py-3 hover:bg-[#FAF7F8] dark:hover:bg-[#1F2436] flex items-center justify-between gap-2 cursor-pointer ${activo ? 'bg-[#5B76C4]/15 dark:bg-[#8FA6FF]/15' : ''}">
+            <div>
+              <p class="text-sm font-extrabold text-[#15103D] dark:text-[#F3F4F8]">Público General - Venta de Contado</p>
+              <p class="text-xs text-[#544E78] dark:text-[#A4ACC4]">Para ventas rápidas sin registro de cliente</p>
+            </div>
+            ${activo ? '<span class="text-[#5B76C4] dark:text-[#8FA6FF] font-extrabold">✓</span>' : ''}
+          </button>
+        `;
+      }
+
+      if (filtrados.length === 0) {
+        html += `
+          <div class="p-4 text-center text-xs text-[#544E78] dark:text-[#A4ACC4]">
+            No encontramos ningún cliente con "${esc(state.comboFiltro)}".
+          </div>
+        `;
+      } else {
+        html += filtrados.map((c) => {
+          const res = getClienteResumen(c.id);
+          const activo = state.ventaClienteId === c.id;
+          return `
+            <button type="button" onclick="elegirClienteEnVenta('${c.id}')" class="w-full text-left px-4 py-3 hover:bg-[#F6D7DF]/45 dark:hover:bg-[#1F2436] flex items-center justify-between gap-2 cursor-pointer ${activo ? 'bg-[#F6D7DF]/60 dark:bg-[#2A2238]' : ''}">
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] truncate">${esc(c.nombre)}</p>
+                <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] truncate">📍 ${esc(c.lugar || 'Corupo')}${c.telefono ? ` · ${esc(c.telefono)}` : ''}</p>
+              </div>
+              <div class="shrink-0">
+                ${res.saldoActual > 0
+                  ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#F6D7DF] dark:bg-[#3D2537] text-[#15103D] dark:text-[#F6D7DF] border border-[#B56B88] dark:border-[#E29AB5]">Debe: ${fmtMoney(res.saldoActual)}</span>`
+                  : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#5B76C4]/15 dark:bg-[#8FA6FF]/15 text-[#15103D] dark:text-[#8FA6FF]">Al corriente</span>`
+                }
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      listEl.innerHTML = html;
+    }
+
+    function abrirModalNuevoClienteEnVenta() {
+      openModal(`
+        <div class="flex items-center justify-between border-b border-[#E5DCE2] dark:border-[#2C324B] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-white dark:bg-[#1F2436] border border-[#E5DCE2] dark:border-[#2C324B] p-0.5">${getLogoSVG()}</div>
+            <div>
+              <h3 class="text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">Nuevo Cliente Rápido</h3>
+              <p class="text-xs text-[#544E78] dark:text-[#A4ACC4]">Se seleccionará automáticamente en esta venta</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-[#F6D7DF]/50 dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">✕</button>
+        </div>
+
+        <form id="form-cliente-rapido-venta" class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">Nombre completo <span class="text-[#B56B88] dark:text-[#E29AB5]">*</span></label>
+            <input type="text" id="rapido-cli-nombre" placeholder="Ej. Laura Hernández" required class="w-full px-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-base outline-none focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF]" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">Lugar / Comunidad <span class="text-[#B56B88] dark:text-[#E29AB5]">*</span></label>
+            <input type="text" id="rapido-cli-lugar" value="Corupo" required class="w-full px-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-base font-medium outline-none focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF]" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">Teléfono / WhatsApp <span class="text-[#544E78] dark:text-[#A4ACC4] font-normal">(opcional)</span></label>
+            <input type="tel" id="rapido-cli-tel" placeholder="Ej. 4521234567" class="w-full px-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-base outline-none focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF]" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">Nota <span class="text-[#544E78] dark:text-[#A4ACC4] font-normal">(opcional)</span></label>
+            <input type="text" id="rapido-cli-nota" placeholder="Ej. Paga quincenal..." class="w-full px-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-sm outline-none focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF]" />
+          </div>
+          <div class="flex gap-2.5 pt-2">
+            <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-[#1D1652] hover:bg-[#15103D] dark:bg-[#8FA6FF] dark:hover:bg-[#7A94F5] text-white dark:text-[#0F111A] font-extrabold text-sm cursor-pointer">
+              Guardar y Seleccionar
+            </button>
+            <button type="button" onclick="closeModal()" class="py-3 px-4 rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] font-bold text-sm cursor-pointer">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      `);
+
+      setTimeout(() => document.getElementById('rapido-cli-nombre')?.focus(), 40);
+
+      document.getElementById('form-cliente-rapido-venta').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const nombre = toUpper(document.getElementById('rapido-cli-nombre').value.trim());
+        const lugar = toUpper(document.getElementById('rapido-cli-lugar').value.trim()) || 'CORUPO';
+        const telefono = document.getElementById('rapido-cli-tel').value.trim();
+        const nota = toUpper(document.getElementById('rapido-cli-nota').value.trim());
+        if (!nombre) return;
+
+        let cli = state.clientes.find((c) => c.nombre.toLowerCase() === nombre.toLowerCase());
+        if (!cli) {
+          cli = { id: uid('cli'), nombre, lugar, telefono, nota };
+          state.clientes.unshift(cli);
+        }
+
+        state.ventaClienteId = cli.id;
+        saveState();
+        closeModal();
+        renderAll();
+        showToast(`Cliente "${cli.nombre}" listo en la venta.`, 'success');
+      });
+    }
+
+    function ajustarCantidadInput(delta) {
+      const inp = document.getElementById('art-cantidad');
+      const actual = parseInt(inp.value, 10) || 1;
+      inp.value = String(Math.max(1, actual + delta));
+    }
+
+    function handleAgregarArticulo(e) {
+      e.preventDefault();
+      const descInput = document.getElementById('art-descripcion');
+      const cantInput = document.getElementById('art-cantidad');
+      const precioInput = document.getElementById('art-precio');
+
+      const descripcion = toUpper(descInput.value.trim());
+      const cantidad = Math.max(1, parseInt(cantInput.value, 10) || 1);
+      const precio = Number(precioInput.value) || 0;
+
+      if (!descripcion || precio <= 0) {
+        showToast('Escribe el producto/regalo/ropa y un precio mayor a $0.', 'error');
+        return;
+      }
+
+      state.articulosVenta.push({
+        id: uid('art'),
+        descripcion,
+        cantidad,
+        precio
+      });
+
+      descInput.value = '';
+      cantInput.value = '1';
+      precioInput.value = '';
+      descInput.focus();
+
+      playAddSound();
+      renderVentaView();
+    }
+
+    function quitarArticuloVenta(artId) {
+      playClickSound();
+      state.articulosVenta = state.articulosVenta.filter((a) => a.id !== artId);
+      renderVentaView();
+    }
+
+    function getTotalVentaActual() {
+      return Number(state.articulosVenta.reduce((sum, a) => sum + a.cantidad * a.precio, 0).toFixed(2));
+    }
+
+    function setTipoPago(tipo) {
+      playClickSound();
+      state.tipoPago = tipo;
+      renderVentaView();
+    }
+
+    function ponerEngancheRapido(monto) {
+      playClickSound();
+      const total = getTotalVentaActual();
+      const inp = document.getElementById('input-enganche');
+      if (inp) {
+        inp.value = String(Math.min(Number(monto) || 0, total));
+        actualizarCalculosPago();
+      }
+    }
+
+    function actualizarCalculosPago() {
+      const total = getTotalVentaActual();
+      if (state.tipoPago === 'contado') {
+        const pagaCon = Number(document.getElementById('input-paga-con').value) || 0;
+        const cambio = pagaCon > total ? pagaCon - total : 0;
+        document.getElementById('texto-cambio').textContent = fmtMoney(cambio);
+      } else {
+        const enganche = Math.max(0, Number(document.getElementById('input-enganche').value) || 0);
+        const saldo = Math.max(0, Number((total - enganche).toFixed(2)));
+        document.getElementById('texto-saldo-debiendo').textContent = fmtMoney(saldo);
+      }
+    }
+
+    function renderVentaView() {
+      const lblPrincipal = document.getElementById('combo-label-principal');
+      const lblSecundario = document.getElementById('combo-label-secundario');
+
+      if (state.ventaClienteId === 'publico') {
+        lblPrincipal.textContent = 'Público General - Venta de Contado';
+        lblSecundario.textContent = 'Toca aquí para buscar o elegir un cliente registrado';
+      } else {
+        const cli = state.clientes.find((c) => c.id === state.ventaClienteId);
+        if (!cli) {
+          state.ventaClienteId = 'publico';
+          renderVentaView();
+          return;
+        }
+        const res = getClienteResumen(cli.id);
+        lblPrincipal.textContent = `${cli.nombre} (📍 ${cli.lugar || 'Corupo'})`;
+        lblSecundario.textContent = res.saldoActual > 0
+          ? `Saldo pendiente actual: ${fmtMoney(res.saldoActual)}`
+          : 'Cliente al corriente';
+      }
+
+      const listaEl = document.getElementById('lista-articulos-venta');
+      if (state.articulosVenta.length === 0) {
+        listaEl.innerHTML = `
+          <div class="py-7 px-4 text-center rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436]/60 border border-dashed border-[#E5DCE2] dark:border-[#2C324B]">
+            <p class="text-xs sm:text-sm font-bold text-[#15103D] dark:text-[#F3F4F8]">Aún no has agregado artículos a esta venta</p>
+            <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] mt-0.5">Escribe arriba lo que se lleva el cliente y presiona "+ Agregar a la venta".</p>
+          </div>
+        `;
+      } else {
+        listaEl.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-[#E5DCE2] dark:border-[#2C324B] text-[11px] font-extrabold uppercase text-[#544E78] dark:text-[#A4ACC4]">
+                  <th class="py-2 px-2">Cant.</th>
+                  <th class="py-2 px-2">Descripción</th>
+                  <th class="py-2 px-2 text-right">Precio</th>
+                  <th class="py-2 px-2 text-right">Subtotal</th>
+                  <th class="py-2 px-2 text-center">Quitar</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5DCE2]/70 dark:divide-[#2C324B]">
+                ${state.articulosVenta.map((a) => `
+                  <tr>
+                    <td class="py-2.5 px-2 font-extrabold text-[#15103D] dark:text-[#F3F4F8]">${a.cantidad}</td>
+                    <td class="py-2.5 px-2 font-medium text-[#15103D] dark:text-[#F3F4F8]">${esc(a.descripcion)}</td>
+                    <td class="py-2.5 px-2 text-right text-[#544E78] dark:text-[#A4ACC4]">${fmtMoney(a.precio)}</td>
+                    <td class="py-2.5 px-2 text-right font-extrabold text-[#15103D] dark:text-[#F3F4F8]">${fmtMoney(a.cantidad * a.precio)}</td>
+                    <td class="py-2.5 px-2 text-center">
+                      <button
+                        type="button"
+                        onclick="quitarArticuloVenta('${a.id}')"
+                        title="Quitar artículo"
+                        class="w-7 h-7 rounded-lg bg-[#F6D7DF] hover:bg-[#EBBFC9] dark:bg-[#3D2537] dark:hover:bg-[#4D2E45] text-[#15103D] dark:text-[#F6D7DF] font-extrabold text-xs cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const total = getTotalVentaActual();
+      document.getElementById('venta-total-grande').textContent = fmtMoney(total);
+
+      const btnContado = document.getElementById('btn-pago-contado');
+      const btnCredito = document.getElementById('btn-pago-credito');
+      const panelContado = document.getElementById('panel-pago-contado');
+      const panelCredito = document.getElementById('panel-pago-credito');
+      const avisoCreditoPublico = document.getElementById('aviso-credito-publico');
+
+      if (state.tipoPago === 'contado') {
+        btnContado.className = 'py-3.5 px-3 rounded-xl border-2 font-extrabold text-sm transition cursor-pointer flex flex-col items-center justify-center gap-0.5 border-[#5B76C4] dark:border-[#8FA6FF] bg-[#5B76C4]/15 dark:bg-[#8FA6FF]/15 text-[#15103D] dark:text-[#F3F4F8]';
+        btnCredito.className = 'py-3.5 px-3 rounded-xl border-2 font-extrabold text-sm transition cursor-pointer flex flex-col items-center justify-center gap-0.5 border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#544E78] dark:text-[#A4ACC4]';
+        panelContado.classList.remove('hidden');
+        panelCredito.classList.add('hidden');
+      } else {
+        btnCredito.className = 'py-3.5 px-3 rounded-xl border-2 font-extrabold text-sm transition cursor-pointer flex flex-col items-center justify-center gap-0.5 border-[#B56B88] dark:border-[#E29AB5] bg-[#F6D7DF]/70 dark:bg-[#3D2537] text-[#15103D] dark:text-[#F6D7DF]';
+        btnContado.className = 'py-3.5 px-3 rounded-xl border-2 font-extrabold text-sm transition cursor-pointer flex flex-col items-center justify-center gap-0.5 border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#544E78] dark:text-[#A4ACC4]';
+        panelCredito.classList.remove('hidden');
+        panelContado.classList.add('hidden');
+
+        avisoCreditoPublico.classList.toggle('hidden', state.ventaClienteId !== 'publico');
+      }
+
+      actualizarCalculosPago();
+    }
+
+    function finalizarYGuardarVenta() {
+      const total = getTotalVentaActual();
+      if (state.articulosVenta.length === 0 || total <= 0) {
+        showToast('Agrega al menos un artículo antes de guardar la venta.', 'error');
+        document.getElementById('art-descripcion').focus();
+        return;
+      }
+
+      if (state.tipoPago === 'credito' && state.ventaClienteId === 'publico') {
+        showToast('Selecciona o registra un cliente con nombre para vender a crédito.', 'error');
+        toggleComboClientes(true);
+        return;
+      }
+
+      let clienteId = 'publico';
+      let clienteNombre = 'Público General';
+      let clienteLugar = 'Mostrador';
+      let clienteTelefono = '';
+
+      if (state.ventaClienteId !== 'publico') {
+        const cli = state.clientes.find((c) => c.id === state.ventaClienteId);
+        if (cli) {
+          clienteId = cli.id;
+          clienteNombre = toUpper(cli.nombre);
+          clienteLugar = toUpper(cli.lugar || 'CORUPO');
+          clienteTelefono = cli.telefono || '';
+        }
+      }
+
+      const fecha = getTodayISO();
+      const hora = getCurrentTime();
+      const folio = String(state.ventas.length + 1).padStart(3, '0');
+      const ventaId = uid('vta');
+      const abonosCreados = [];
+
+      if (state.tipoPago === 'contado') {
+        const pagaCon = Number(document.getElementById('input-paga-con').value) || 0;
+        if (pagaCon > 0 && pagaCon < total) {
+          showToast('La cantidad con la que paga es menor al total.', 'error');
+          return;
+        }
+        abonosCreados.push({
+          id: uid('ab'),
+          ventaId,
+          clienteId,
+          fecha,
+          hora,
+          monto: total,
+          nota: 'Pago de contado'
+        });
+      } else {
+        const enganche = Math.max(0, Number(document.getElementById('input-enganche').value) || 0);
+        if (enganche > total) {
+          showToast('El enganche no puede ser mayor al total de la venta.', 'error');
+          return;
+        }
+        if (enganche > 0) {
+          abonosCreados.push({
+            id: uid('ab'),
+            ventaId,
+            clienteId,
+            fecha,
+            hora,
+            monto: enganche,
+            nota: 'Enganche inicial'
+          });
+        }
+      }
+
+      const nuevaVenta = {
+        id: ventaId,
+        folio,
+        clienteId,
+        clienteNombre,
+        clienteLugar,
+        items: state.articulosVenta.map(({ descripcion, cantidad, precio }) => ({
+          descripcion: toUpper(descripcion),
+          cantidad,
+          precio
+        })),
+        total,
+        tipo: state.tipoPago,
+        fecha,
+        hora
+      };
+
+      state.ventas.unshift(nuevaVenta);
+      state.abonos.push(...abonosCreados);
+      saveState();
+
+      state.articulosVenta = [];
+      document.getElementById('input-paga-con').value = '';
+      document.getElementById('input-enganche').value = '0';
+
+      renderAll();
+      playSuccessChime();
+      mostrarModalConfirmacionVenta(nuevaVenta, clienteTelefono);
+    }
+
+    function mostrarModalConfirmacionVenta(venta, telefono = '') {
+      const res = getVentaResumen(venta);
+      openModal(`
+        <div class="text-center border-b border-[#E5DCE2] dark:border-[#2C324B] pb-4 mb-4">
+          <div onclick="activarLuzLogo(this)" class="brand-logo-interactive w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white dark:bg-[#1F2436] border-2 border-[#E5DCE2] dark:border-[#2C324B] p-1.5 mx-auto mb-2.5 shadow-md">${getLogoSVG()}</div>
+          <h3 class="text-xl font-extrabold text-[#15103D] dark:text-[#F3F4F8]">¡Venta Guardada!</h3>
+          <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] mt-0.5">Ticket #${esc(venta.folio)} · ${fmtDate(venta.fecha)} ${esc(venta.hora || '')}</p>
+          <p class="text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mt-1">
+            Cliente: ${esc(venta.clienteNombre)} (${esc(venta.clienteLugar)})
+          </p>
+        </div>
+
+        <div class="space-y-1.5 mb-4 text-xs sm:text-sm">
+          ${venta.items.map((i) => `
+            <div class="flex justify-between py-1 border-b border-[#E5DCE2]/70 dark:border-[#2C324B]">
+              <span>${i.cantidad}x ${esc(i.descripcion)}</span>
+              <span class="font-bold">${fmtMoney(i.cantidad * i.precio)}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] border border-[#E5DCE2] dark:border-[#2C324B] p-3.5 space-y-1.5 text-sm mb-5">
+          <div class="flex justify-between font-extrabold">
+            <span>Total de la venta:</span>
+            <span>${fmtMoney(res.total)}</span>
+          </div>
+          <div class="flex justify-between text-[#5B76C4] dark:text-[#8FA6FF] font-bold">
+            <span>Pagado hoy:</span>
+            <span>${fmtMoney(res.pagado)}</span>
+          </div>
+          ${venta.tipo === 'credito' ? `
+            <div class="flex justify-between text-[#B56B88] dark:text-[#E29AB5] font-extrabold pt-1.5 border-t border-[#E5DCE2] dark:border-[#2C324B]">
+              <span>Saldo pendiente:</span>
+              <span>${fmtMoney(res.saldo)}</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
+          <button type="button" onclick="imprimirTicket('${venta.id}')" class="py-3 px-4 rounded-xl bg-[#1D1652] hover:bg-[#15103D] dark:bg-[#252B42] dark:hover:bg-[#2F3654] text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+            🖨️ Imprimir Ticket
+          </button>
+          <button type="button" onclick="enviarVentaWhatsApp('${venta.id}', '${esc(telefono)}')" class="py-3 px-4 rounded-xl bg-[#5B76C4] hover:bg-[#4B65B3] dark:bg-[#8FA6FF] dark:hover:bg-[#7A94F5] text-white dark:text-[#0F111A] font-extrabold text-xs sm:text-sm cursor-pointer">
+            💬 Compartir por WhatsApp
+          </button>
+        </div>
+
+        <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-[#F6D7DF]/70 hover:bg-[#F6D7DF] dark:bg-[#3D2537] dark:hover:bg-[#4C2E45] text-[#15103D] dark:text-[#F6D7DF] font-bold text-xs sm:text-sm cursor-pointer">
+          Listo, continuar
+        </button>
+      `);
+    }
+
+    function imprimirTicket(ventaId) {
+      const v = state.ventas.find((x) => x.id === ventaId);
+      if (!v) return;
+      const r = getVentaResumen(v);
+      const zone = document.getElementById('ticket-print-zone');
+      zone.innerHTML = `
+        <div style="text-align:center; border-bottom:1px dashed #15103D; padding-bottom:6px; margin-bottom:6px;">
+          <div style="width:58px; height:58px; margin:0 auto 4px;">${getLogoSVG()}</div>
+          <strong style="font-size:13px;">A&amp;C Regalos y Novedades</strong><br/>
+          Ticket #${esc(v.folio)} · ${fmtDate(v.fecha)} ${esc(v.hora || '')}<br/>
+          Cliente: <strong>${esc(v.clienteNombre)}</strong><br/>
+          Lugar: ${esc(v.clienteLugar || 'Corupo')}
+        </div>
+        <div>
+          ${v.items.map((i) => `<div style="display:flex; justify-content:space-between; gap:6px;"><span>${i.cantidad}x ${esc(i.descripcion)}</span><span style="white-space:nowrap;">${fmtMoney(i.cantidad * i.precio)}</span></div>`).join('')}
+        </div>
+        <div style="border-top:1px dashed #15103D; margin-top:6px; padding-top:6px;">
+          <div style="display:flex; justify-content:space-between;"><strong>TOTAL:</strong><strong>${fmtMoney(r.total)}</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Modalidad:</span><span>${v.tipo === 'contado' ? 'CONTADO' : 'CRÉDITO'}</span></div>
+          <div style="display:flex; justify-content:space-between;"><span>Pagado:</span><span>${fmtMoney(r.pagado)}</span></div>
+          ${v.tipo === 'credito' ? `<div style="display:flex; justify-content:space-between;"><strong>SALDO PENDIENTE:</strong><strong>${fmtMoney(r.saldo)}</strong></div>` : ''}
+        </div>
+        <div style="text-align:center; margin-top:10px; font-size:11px;">
+          ¡Gracias por su preferencia!
+        </div>
+      `;
+      document.body.classList.add('printing-ticket');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-ticket'), 400);
+    }
+
+    function enviarVentaWhatsApp(ventaId, telParam = '') {
+      const v = state.ventas.find((x) => x.id === ventaId);
+      if (!v) return;
+      const cli = state.clientes.find((c) => c.id === v.clienteId);
+      const tel = (telParam || cli?.telefono || '').replace(/\D/g, '');
+      const r = getVentaResumen(v);
+      const lista = v.items.map((i) => `• ${i.cantidad}x ${i.descripcion}: ${fmtMoney(i.cantidad * i.precio)}`).join('\n');
+      const msg = `*A&C Regalos y Novedades*\nTicket #${v.folio} (${fmtDate(v.fecha)})\nCliente: ${v.clienteNombre} (${v.clienteLugar})\n\n${lista}\n\n*Total:* ${fmtMoney(r.total)}\n*Pagado:* ${fmtMoney(r.pagado)}${v.tipo === 'credito' ? `\n*Saldo pendiente:* ${fmtMoney(r.saldo)}` : ''}\n\n¡Muchas gracias por tu compra!`;
+      const url = tel ? `https://wa.me/52${tel}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    // =========================================================================
+    // SECCIÓN 3: 3. ABONOS
+    // =========================================================================
+    function renderAbonosView() {
+      const creditos = state.ventas.filter((v) => v.tipo === 'credito');
+      const pendientes = creditos.filter((v) => !getVentaResumen(v).liquidada);
+
+      const totalPorCobrar = pendientes.reduce((sum, v) => sum + getVentaResumen(v).saldo, 0);
+      const clientesDeudoresUnicos = new Set(pendientes.map((v) => v.clienteId));
+
+      document.getElementById('badge-deudores').textContent = clientesDeudoresUnicos.size;
+      document.getElementById('abonos-total-calle').textContent = fmtMoney(totalPorCobrar);
+      document.getElementById('abonos-clientes-deben').textContent = clientesDeudoresUnicos.size;
+
+      document.querySelectorAll('.filtro-abono-tab').forEach((btn) => {
+        const active = btn.dataset.filtroAbono === state.filtroAbonos;
+        btn.className = active
+          ? 'filtro-abono-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer bg-[#1D1652] dark:bg-[#8FA6FF] text-white dark:text-[#0F111A] shadow-2xs'
+          : 'filtro-abono-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer text-[#544E78] dark:text-[#A4ACC4]';
+      });
+
+      const q = state.busquedaAbonos.trim().toLowerCase();
+      const filtrados = creditos.filter((v) => {
+        const r = getVentaResumen(v);
+        if (state.filtroAbonos === 'pendientes' && r.liquidada) return false;
+        if (state.filtroAbonos === 'liquidadas' && !r.liquidada) return false;
+        if (q) {
+          return (v.clienteNombre || '').toLowerCase().includes(q)
+            || (v.clienteLugar || '').toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('lista-creditos-cards');
+      if (filtrados.length === 0) {
+        const msgTitulo = state.filtroAbonos === 'pendientes'
+          ? 'No hay cuentas pendientes por cobrar'
+          : state.filtroAbonos === 'liquidadas'
+            ? 'No hay cuentas liquidadas aún'
+            : 'No hay ventas a crédito registradas';
+        const msgDesc = state.filtroAbonos === 'pendientes'
+          ? 'Las ventas a crédito con saldo aparecerán aquí para registrar abonos.'
+          : state.filtroAbonos === 'liquidadas'
+            ? 'Cuando una cuenta a crédito quede en $0.00 aparecerá aquí.'
+            : 'Al registrar una venta en modalidad CRÉDITO aparecerá aquí.';
+        grid.innerHTML = `
+          <div class="md:col-span-2 bg-white dark:bg-[#171A26] rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] p-10 text-center space-y-1">
+            <p class="text-base font-extrabold text-[#15103D] dark:text-[#F3F4F8]">${msgTitulo}</p>
+            <p class="text-xs sm:text-sm text-[#544E78] dark:text-[#A4ACC4]">${msgDesc}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map((v) => {
+        const r = getVentaResumen(v);
+        const cli = state.clientes.find((c) => c.id === v.clienteId);
+        const queCompro = (v.items || []).map((i) => `${i.cantidad}x ${i.descripcion}`).join(', ');
+        const porcentaje = r.total > 0 ? Math.min(100, Math.round((r.pagado / r.total) * 100)) : 0;
+
+        return `
+          <div class="bg-white dark:bg-[#171A26] rounded-2xl border border-[#E5DCE2] dark:border-[#2C324B] p-5 shadow-2xs flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">${esc(v.clienteNombre)}</h3>
+                  <p class="text-xs text-[#544E78] dark:text-[#A4ACC4] mt-0.5">
+                    📍 ${esc(v.clienteLugar || cli?.lugar || 'Corupo')} · Compra del ${fmtDate(v.fecha)}
+                  </p>
+                </div>
+                ${r.liquidada
+                  ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#5B76C4]/15 dark:bg-[#8FA6FF]/15 text-[#15103D] dark:text-[#8FA6FF] border border-[#5B76C4]/35 dark:border-[#8FA6FF]/35">✓ Liquidada</span>`
+                  : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#F6D7DF] dark:bg-[#3D2537] text-[#15103D] dark:text-[#F6D7DF] border border-[#B56B88] dark:border-[#E29AB5]">Pendiente</span>`
+                }
+              </div>
+
+              <p class="text-xs sm:text-sm text-[#15103D] dark:text-[#F3F4F8] mt-2.5 bg-[#FAF7F8] dark:bg-[#1F2436] p-2.5 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B]">
+                <strong>Compró:</strong> ${esc(queCompro)}
+              </p>
+
+              <!-- Barra de avance -->
+              <div class="mt-3">
+                <div class="flex justify-between text-[11px] font-bold text-[#544E78] dark:text-[#A4ACC4] mb-1">
+                  <span>Avance de pago</span>
+                  <span>${porcentaje}%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#FAF7F8] dark:bg-[#1F2436] border border-[#E5DCE2] dark:border-[#2C324B] overflow-hidden">
+                  <div class="h-full bg-[#5B76C4] dark:bg-[#8FA6FF] transition-all" style="width: ${porcentaje}%"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+                <div class="p-2.5 rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436]">
+                  <span class="block text-[11px] text-[#544E78] dark:text-[#A4ACC4]">Total venta</span>
+                  <strong class="text-sm font-extrabold text-[#15103D] dark:text-[#F3F4F8]">${fmtMoney(r.total)}</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#5B76C4]/15 dark:bg-[#8FA6FF]/15">
+                  <span class="block text-[11px] text-[#15103D] dark:text-[#F3F4F8]">Ha pagado</span>
+                  <strong class="text-sm font-extrabold text-[#5B76C4] dark:text-[#8FA6FF]">${fmtMoney(r.pagado)}</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#F6D7DF]/60 dark:bg-[#3D2537] border border-[#B56B88] dark:border-[#E29AB5]">
+                  <span class="block text-[11px] font-bold text-[#15103D] dark:text-[#F6D7DF]">Debe hoy</span>
+                  <strong class="text-base sm:text-lg font-extrabold text-[#15103D] dark:text-[#F6D7DF]">${fmtMoney(r.saldo)}</strong>
+                </div>
+              </div>
+            </div>
+
+            ${!r.liquidada ? `
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <button
+                  type="button"
+                  onclick="abrirModalRegistrarAbono('${v.id}')"
+                  class="sm:col-span-7 py-3.5 px-4 rounded-xl bg-[#1D1652] hover:bg-[#15103D] dark:bg-[#8FA6FF] dark:hover:bg-[#7A94F5] text-white dark:text-[#0F111A] font-extrabold text-sm cursor-pointer"
+                >
+                  💵 Registrar Abono
+                </button>
+                <button
+                  type="button"
+                  onclick="abrirNotaCuentaCliente('${v.clienteId}')"
+                  class="sm:col-span-5 py-3.5 px-3 rounded-xl bg-[#5B76C4]/15 hover:bg-[#5B76C4]/25 dark:bg-[#8FA6FF]/15 dark:hover:bg-[#8FA6FF]/25 text-[#15103D] dark:text-[#8FA6FF] border border-[#5B76C4]/40 dark:border-[#8FA6FF]/40 font-extrabold text-xs sm:text-sm cursor-pointer inline-flex items-center justify-center gap-1.5"
+                >
+                  <span class="w-4 h-4 rounded-xs bg-white p-0.5 overflow-hidden shrink-0 inline-flex items-center justify-center">${getLogoSVG()}</span>
+                  <span>Reporte WA</span>
+                </button>
+              </div>
+            ` : `
+              <div class="flex items-center justify-between gap-2 py-1">
+                <span class="text-xs font-bold text-[#5B76C4] dark:text-[#8FA6FF]">Cuenta liquidada al 100%</span>
+                <button
+                  type="button"
+                  onclick="abrirNotaCuentaCliente('${v.clienteId}')"
+                  class="py-2 px-3 rounded-xl bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] border border-[#E5DCE2] dark:border-[#2C324B] font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <span class="w-4 h-4 rounded-xs bg-white p-0.5 overflow-hidden shrink-0 inline-flex items-center justify-center">${getLogoSVG()}</span>
+                  <span>Enviar Reporte</span>
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function abrirModalRegistrarAbono(ventaId) {
+      const v = state.ventas.find((x) => x.id === ventaId);
+      if (!v) return;
+      const r = getVentaResumen(v);
+
+      openModal(`
+        <div class="flex items-center justify-between border-b border-[#E5DCE2] dark:border-[#2C324B] pb-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div onclick="activarLuzLogo(this)" class="brand-logo-interactive w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-[#1F2436] border-2 border-[#E5DCE2] dark:border-[#2C324B] p-1.5 shrink-0">${getLogoSVG()}</div>
+            <div>
+              <h3 class="text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">REGISTRAR ABONO</h3>
+              <p class="text-xs text-[#544E78] dark:text-[#A4ACC4]">${esc(toUpper(v.clienteNombre))} · ${esc(toUpper(v.clienteLugar || 'CORUPO'))}</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-[#F6D7DF]/50 dark:hover:bg-[#282E45] text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">✕</button>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] border border-[#E5DCE2] dark:border-[#2C324B] mb-4 flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-bold text-[#544E78] dark:text-[#A4ACC4]">SALDO PENDIENTE ACTUAL:</span>
+          <span class="text-xl font-extrabold text-[#B56B88] dark:text-[#E29AB5]">${fmtMoney(r.saldo)}</span>
+        </div>
+
+        <form id="form-registrar-abono" class="space-y-4">
+          <div>
+            <label for="abono-monto" class="block text-sm font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">
+              MONTO DEL ABONO ($) <span class="text-[#B56B88] dark:text-[#E29AB5]">*</span>
+            </label>
+            <input
+              type="number"
+              id="abono-monto"
+              min="0.5"
+              max="${r.saldo}"
+              step="0.5"
+              required
+              placeholder="0.00"
+              class="w-full px-4 py-3 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-lg font-extrabold outline-none focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF]"
+            />
+            <div class="grid grid-cols-4 gap-1.5 mt-2">
+              <button type="button" onclick="ponerMontoAbono(${Math.min(50, r.saldo)})" class="py-1.5 rounded-lg bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] border border-[#E5DCE2] dark:border-[#2C324B] text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">+$50</button>
+              <button type="button" onclick="ponerMontoAbono(${Math.min(100, r.saldo)})" class="py-1.5 rounded-lg bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] border border-[#E5DCE2] dark:border-[#2C324B] text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">+$100</button>
+              <button type="button" onclick="ponerMontoAbono(${Math.min(200, r.saldo)})" class="py-1.5 rounded-lg bg-[#FAF7F8] hover:bg-[#F6D7DF]/60 dark:bg-[#1F2436] dark:hover:bg-[#282E45] border border-[#E5DCE2] dark:border-[#2C324B] text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] cursor-pointer">+$200</button>
+              <button type="button" onclick="ponerMontoAbono(${r.saldo})" class="py-1.5 rounded-lg bg-[#F6D7DF] hover:bg-[#EBBFC9] dark:bg-[#3D2537] dark:hover:bg-[#4D2E45] border border-[#B56B88] text-xs font-extrabold text-[#15103D] dark:text-[#F6D7DF] cursor-pointer">LIQUIDAR</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="abono-nota" class="block text-xs font-bold text-[#15103D] dark:text-[#F3F4F8] mb-1">
+              NOTA / OBSERVACIÓN (OPCIONAL)
+            </label>
+            <input
+              type="text"
+              id="abono-nota"
+              placeholder="EJ. ABONO SEMANAL, EFECTIVO..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCE2] dark:border-[#2C324B] bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] text-sm outline-none focus:ring-2 focus:ring-[#5B76C4] dark:focus:ring-[#8FA6FF]"
+            />
+          </div>
+
+          <div class="flex gap-2.5 pt-2">
+            <button type="submit" class="btn-primary-ac flex-1 py-3 px-4 rounded-xl font-extrabold text-sm cursor-pointer">
+              GUARDAR ABONO
+            </button>
+            <button type="button" onclick="closeModal()" class="py-3 px-4 rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] font-bold text-sm cursor-pointer">
+              CANCELAR
+            </button>
+          </div>
+        </form>
+      `);
+
+      setTimeout(() => document.getElementById('abono-monto')?.focus(), 40);
+
+      document.getElementById('form-registrar-abono').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const montoFinal = Number(document.getElementById('abono-monto').value) || 0;
+        const notaAbono = toUpper(document.getElementById('abono-nota').value.trim()) || 'ABONO A CUENTA';
+
+        if (montoFinal <= 0 || montoFinal > r.saldo + 0.009) {
+          showToast('INGRESA UN MONTO VÁLIDO QUE NO SUPERE EL SALDO PENDIENTE.', 'error');
+          return;
+        }
+
+        const montoAjustado = Math.min(Number(montoFinal.toFixed(2)), r.saldo);
+        state.abonos.push({
+          id: uid('ab'),
+          ventaId: v.id,
+          clienteId: v.clienteId,
+          fecha: getTodayISO(),
+          hora: getCurrentTime(),
+          monto: montoAjustado,
+          nota: notaAbono
+        });
+
+        saveState();
+        closeModal();
+        renderAll();
+        playSuccessChime();
+        showToast(`ABONO DE ${fmtMoney(montoAjustado)} REGISTRADO PARA ${toUpper(v.clienteNombre)}.`, 'success');
+      });
+    }
+
+    function ponerMontoAbono(monto) {
+      playClickSound();
+      const inp = document.getElementById('abono-monto');
+      if (inp) {
+        inp.value = String(Number(monto).toFixed(2));
+      }
+    }
+
+    function cumplePeriodo(fechaISO) {
+      if (!fechaISO) return false;
+      const hoy = getTodayISO();
+      if (state.periodoReporte === 'hoy') return fechaISO === hoy;
+      if (state.periodoReporte === 'semana') return fechaISO >= offsetISO(-7) && fechaISO <= hoy;
+      if (state.periodoReporte === 'mes') return fechaISO.slice(0, 7) === hoy.slice(0, 7);
+      return true;
+    }
+
+    function renderReporteView() {
+      document.querySelectorAll('.periodo-btn').forEach((btn) => {
+        const active = btn.dataset.periodo === state.periodoReporte;
+        btn.className = active
+          ? 'periodo-btn px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer bg-[#1D1652] dark:bg-[#8FA6FF] text-white dark:text-[#0F111A] shadow-2xs'
+          : 'periodo-btn px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer text-[#544E78] dark:text-[#A4ACC4]';
+      });
+
+      const ventasPeriodo = state.ventas.filter((v) => cumplePeriodo(v.fecha));
+      const abonosPeriodo = state.abonos.filter((a) => cumplePeriodo(a.fecha));
+
+      let ventasTotales = 0;
+      let ventasContado = 0;
+      let ventasCredito = 0;
+      let dineroRealCaja = 0;
+
+      ventasPeriodo.forEach((v) => {
+        const total = Number(v.total) || 0;
+        ventasTotales += total;
+        if (v.tipo === 'contado') ventasContado += total;
+        else ventasCredito += total;
+      });
+
+      abonosPeriodo.forEach((a) => {
+        dineroRealCaja += Number(a.monto) || 0;
+      });
+
+      document.getElementById('rep-ventas-totales').textContent = fmtMoney(ventasTotales);
+      document.getElementById('rep-ventas-contado').textContent = fmtMoney(ventasContado);
+      document.getElementById('rep-ventas-credito').textContent = fmtMoney(ventasCredito);
+      document.getElementById('rep-dinero-caja').textContent = fmtMoney(dineroRealCaja);
+
+      const labelsPeriodo = {
+        hoy: 'HOY',
+        semana: 'ÚLTIMOS 7 DÍAS',
+        mes: 'ESTE MES',
+        todo: 'TODO EL HISTORIAL'
+      };
+      const printInfo = document.getElementById('print-reporte-info');
+      if (printInfo) {
+        printInfo.textContent = `PERIODO: ${labelsPeriodo[state.periodoReporte] || 'TODO'} · EMITIDO: ${toUpper(fmtDate(getTodayISO()))} ${toUpper(getCurrentTime())}`;
+      }
+
+      const movimientos = [];
+      ventasPeriodo.forEach((v) => {
+        const detalle = (v.items || []).map((i) => `${i.cantidad}X ${toUpper(i.descripcion)}`).join(', ');
+        movimientos.push({
+          fecha: v.fecha,
+          hora: v.hora || '',
+          tipo: v.tipo === 'contado' ? 'VENTA CONTADO' : 'VENTA CRÉDITO',
+          badgeClass: v.tipo === 'contado'
+            ? 'bg-[#5B76C4]/15 dark:bg-[#8FA6FF]/15 text-[#15103D] dark:text-[#8FA6FF]'
+            : 'bg-[#F6D7DF] dark:bg-[#3D2537] text-[#15103D] dark:text-[#F6D7DF]',
+          cliente: toUpper(`${v.clienteNombre} (${v.clienteLugar || 'CORUPO'})`),
+          detalle: toUpper(detalle),
+          monto: Number(v.total) || 0,
+          signo: ''
+        });
+      });
+
+      abonosPeriodo.forEach((a) => {
+        if (a.nota === 'Pago de contado') return;
+        const cli = state.clientes.find((c) => c.id === a.clienteId);
+        const ventaRel = state.ventas.find((v) => v.id === a.ventaId);
+        const nombreCli = cli ? cli.nombre : (ventaRel ? ventaRel.clienteNombre : 'CLIENTE');
+        const lugarCli = cli ? (cli.lugar || 'CORUPO') : (ventaRel ? (ventaRel.clienteLugar || 'CORUPO') : 'CORUPO');
+        movimientos.push({
+          fecha: a.fecha,
+          hora: a.hora || '',
+          tipo: 'ABONO A CRÉDITO',
+          badgeClass: 'bg-[#1D1652] dark:bg-[#8FA6FF] text-white dark:text-[#0F111A]',
+          cliente: toUpper(`${nombreCli} (${lugarCli})`),
+          detalle: toUpper(a.nota || 'ABONO'),
+          monto: Number(a.monto) || 0,
+          signo: '+'
+        });
+      });
+
+      const tbody = document.getElementById('tabla-movimientos-body');
+      if (movimientos.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 px-4 text-center text-[#544E78] dark:text-[#A4ACC4] font-semibold">
+              NO HAY MOVIMIENTOS REGISTRADOS EN ESTE PERIODO.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = movimientos.map((m) => `
+        <tr class="hover:bg-[#FAF7F8] dark:hover:bg-[#1F2436]/60">
+          <td class="py-3 px-3 whitespace-nowrap text-[#544E78] dark:text-[#A4ACC4]">
+            <strong class="text-[#15103D] dark:text-[#F3F4F8]">${esc(toUpper(fmtDate(m.fecha)))}</strong>
+            ${m.hora ? `<span class="block text-[11px]">${esc(toUpper(m.hora))}</span>` : ''}
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${m.badgeClass}">${esc(m.tipo)}</span>
+          </td>
+          <td class="py-3 px-3 font-bold text-[#15103D] dark:text-[#F3F4F8]">${esc(m.cliente)}</td>
+          <td class="py-3 px-3 text-[#544E78] dark:text-[#A4ACC4]">${esc(m.detalle)}</td>
+          <td class="py-3 px-3 whitespace-nowrap text-right font-extrabold text-[#15103D] dark:text-[#F3F4F8]">
+            ${m.signo}${fmtMoney(m.monto)}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Obtiene una cadena SVG limpia con dimensiones explícitas para incrustar en la plantilla de hoja de cálculo
+    function getLogoSVGForSheet(width = 76, height = 76) {
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+          <rect x="38" y="42" width="88" height="156" fill="#F6D7DF" rx="2" />
+          <g transform="translate(120, 62)">
+            <path d="M-2 10 C-8 2, -10 -8, -2 -16 C4 -8, 2 2, -2 10 Z" fill="#7E94CE" />
+            <path d="M-4 11 C-14 7, -21 -1, -18 -11 C-9 -10, -4 -2, -4 11 Z" fill="#7E94CE" opacity="0.9" />
+            <path d="M-6 12 C-18 13, -29 8, -32 -1 C-21 -3, -11 2, -6 12 Z" fill="#7E94CE" opacity="0.8" />
+            <path d="M2 10 C8 2, 10 -8, 2 -16 C-4 -8, -2 2, 2 10 Z" fill="#D7A4B5" />
+            <path d="M4 11 C14 7, 21 -1, 18 -11 C9 -10, 4 -2, 4 11 Z" fill="#D7A4B5" opacity="0.9" />
+            <path d="M6 12 C18 13, 29 8, 32 -1 C21 -3, 11 2, 6 12 Z" fill="#D7A4B5" opacity="0.8" />
+          </g>
+          <text x="124" y="136" text-anchor="middle" fill="#120C44" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700">A&amp;C</text>
+          <text x="130" y="168" text-anchor="middle" fill="#120C44" font-family="Georgia, serif" font-style="italic" font-size="20" font-weight="700">REGALOS Y NOVEDADES</text>
+        </svg>
+      `.trim();
+    }
+
+    // Genera una plantilla profesional de hoja de cálculo (.xls compatible con Excel) con logo y colores A&C
+    async function descargarCSVReporte() {
+      const ventasPeriodo = state.ventas.filter((v) => cumplePeriodo(v.fecha));
+      const abonosPeriodo = state.abonos.filter((a) => cumplePeriodo(a.fecha));
+
+      let ventasTotales = 0;
+      let ventasContado = 0;
+      let ventasCredito = 0;
+      let dineroRealCaja = 0;
+
+      ventasPeriodo.forEach((v) => {
+        const total = Number(v.total) || 0;
+        ventasTotales += total;
+        if (v.tipo === 'contado') ventasContado += total;
+        else ventasCredito += total;
+      });
+
+      abonosPeriodo.forEach((a) => {
+        dineroRealCaja += Number(a.monto) || 0;
+      });
+
+      const nombresPeriodo = {
+        hoy: 'HOY',
+        semana: 'ESTA SEMANA',
+        mes: 'ESTE MES',
+        todo: 'TODO EL HISTORIAL'
+      };
+
+      // Intenta convertir logo_A&C.png a Base64 para incrustarlo en la plantilla; si no existe, usa SVG A&C
+      const obtenerLogoHtmlPlantilla = () => new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const c = document.createElement('canvas');
+            c.width = 160;
+            c.height = 160;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, 160, 160);
+            ctx.drawImage(img, 8, 8, 144, 144);
+            const dataUri = c.toDataURL('image/png');
+            resolve(`<img src="${dataUri}" width="78" height="78" alt="LOGO A&C" style="display:block; margin:auto; border:1px solid #E5DCE2; border-radius:6px;" />`);
+          } catch (e) {
+            resolve(getLogoSVGForSheet(78, 78));
+          }
+        };
+        img.onerror = () => resolve(getLogoSVGForSheet(78, 78));
+        img.src = 'logo_A&C.png';
+      });
+
+      const logoHtml = await obtenerLogoHtmlPlantilla();
+
+      const filasHtml = ventasPeriodo.length === 0
+        ? `
+          <tr>
+            <td colspan="9" style="text-align:center; padding:18px; color:#544E78; font-weight:bold; background:#FAF7F8; border:1px solid #E5DCE2;">
+              NO HAY VENTAS REGISTRADAS EN EL PERIODO SELECCIONADO.
+            </td>
+          </tr>
+        `
+        : ventasPeriodo.map((v, idx) => {
+            const r = getVentaResumen(v);
+            const det = (v.items || []).map((i) => `${i.cantidad}X ${toUpper(i.descripcion)} (${fmtMoney(i.precio)})`).join(' · ');
+            const zebraBg = idx % 2 === 0 ? '#FFFFFF' : '#FAF7F8';
+            const tipoBadgeBg = v.tipo === 'contado' ? '#EBF0FC' : '#F6D7DF';
+            const tipoBadgeColor = v.tipo === 'contado' ? '#15103D' : '#8C3B5B';
+            const saldoColor = r.saldo > 0 ? '#9E3B62' : '#15103D';
+            const saldoBg = r.saldo > 0 ? '#F6D7DF' : zebraBg;
+
+            return `
+              <tr style="background:${zebraBg};">
+                <td style="padding:8px 10px; border:1px solid #E5DCE2; text-align:center; font-weight:bold; color:#15103D;">${esc(toUpper(v.fecha))}</td>
+                <td style="padding:8px 10px; border:1px solid #E5DCE2; text-align:center; color:#544E78;">${esc(toUpper(v.hora || '--:--'))}</td>
+                <td style="padding:8px 10px; border:1px solid #E5DCE2; text-align:center; font-weight:bold; background:${tipoBadgeBg}; color:${tipoBadgeColor};">${v.tipo === 'contado' ? 'VENTA CONTADO' : 'VENTA CRÉDITO'}</td>
+                <td style="padding:8px 10px; border:1px solid #E5DCE2; font-weight:bold; color:#15103D;">${esc(toUpper(v.clienteNombre))}</td>
+                <td style="padding:8px 10px; border:1px solid #E5DCE2; color:#544E78;">${esc(toUpper(v.clienteLugar || 'CORUPO'))}</td>
+                <td style="padding:8px 10px; border:1px solid #E5DCE2; color:#15103D;">${esc(det)}</td>
+                <td style="padding:8px 10px; border:1px solid #E5DCE2; text-align:right; font-weight:bold; color:#15103D;">${fmtMoney(r.total)}</td>
+                <td style="padding:8px 10px; border:1px solid #E5DCE2; text-align:right; font-weight:bold; color:#3B56A8;">${fmtMoney(r.pagado)}</td>
+                <td style="padding:8px 10px; border:1px solid #E5DCE2; text-align:right; font-weight:bold; background:${saldoBg}; color:${saldoColor};">${fmtMoney(r.saldo)}</td>
+              </tr>
+            `;
+          }).join('');
+
+      const plantillaHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+          <style>
+            body { font-family: 'Inter', 'Calibri', 'Arial', sans-serif; color: #15103D; background-color: #FAF7F8; }
+            table { border-collapse: collapse; width: 100%; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <!-- BANNER INSTITUCIONAL DE PLANTILLA A&C -->
+            <tr>
+              <td colspan="2" style="background:#FFFFFF; border:2px solid #15103D; padding:12px; text-align:center; vertical-align:middle;">
+                ${logoHtml}
+              </td>
+              <td colspan="7" style="background:#15103D; color:#FFFFFF; border:2px solid #15103D; padding:14px 18px; vertical-align:middle;">
+                <div style="font-size:20px; font-weight:800; letter-spacing:0.6px; color:#FFFFFF;">REGALOS Y NOVEDADES A&amp;C</div>
+                <div style="font-size:12px; font-weight:700; color:#F6D7DF; margin-top:3px;">PLANTILLA OFICIAL DE REPORTE DE VENTAS, CRÉDITOS Y CAJA</div>
+                <div style="font-size:11px; color:#DCE3F9; margin-top:4px;">
+                  PERIODO: <strong>${esc(nombresPeriodo[state.periodoReporte] || 'TODO')}</strong> &nbsp;|&nbsp;
+                  FECHA DE EMISIÓN: <strong>${esc(toUpper(fmtDate(getTodayISO())))} · ${esc(toUpper(getCurrentTime()))}</strong>
+                </div>
+              </td>
+            </tr>
+
+            <tr><td colspan="9" style="height:10px; background:#FAF7F8;"></td></tr>
+
+            <!-- TARJETAS RESUMEN DE PLANTILLA -->
+            <tr>
+              <td colspan="2" style="background:#FFFFFF; border:1.5px solid #5B76C4; padding:10px 12px;">
+                <div style="font-size:10px; font-weight:bold; color:#544E78;">VENTAS TOTALES</div>
+                <div style="font-size:15px; font-weight:800; color:#15103D; margin-top:3px;">${fmtMoney(ventasTotales)}</div>
+              </td>
+              <td colspan="2" style="background:#EEF2FC; border:1.5px solid #5B76C4; padding:10px 12px;">
+                <div style="font-size:10px; font-weight:bold; color:#3B56A8;">VENTAS DE CONTADO</div>
+                <div style="font-size:15px; font-weight:800; color:#15103D; margin-top:3px;">${fmtMoney(ventasContado)}</div>
+              </td>
+              <td colspan="2" style="background:#F6D7DF; border:1.5px solid #B56B88; padding:10px 12px;">
+                <div style="font-size:10px; font-weight:bold; color:#8C3B5B;">VENTAS A CRÉDITO</div>
+                <div style="font-size:15px; font-weight:800; color:#15103D; margin-top:3px;">${fmtMoney(ventasCredito)}</div>
+              </td>
+              <td colspan="3" style="background:#1D1652; border:1.5px solid #15103D; padding:10px 12px; color:#FFFFFF;">
+                <div style="font-size:10px; font-weight:bold; color:#F6D7DF;">DINERO REAL QUE ENTRÓ A CAJA</div>
+                <div style="font-size:16px; font-weight:800; color:#FFFFFF; margin-top:3px;">${fmtMoney(dineroRealCaja)}</div>
+              </td>
+            </tr>
+
+            <tr><td colspan="9" style="height:12px; background:#FAF7F8;"></td></tr>
+
+            <!-- ENCABEZADO DE TABLA DETALLADA -->
+            <tr>
+              <th style="background:#1D1652; color:#FFFFFF; border:1px solid #15103D; padding:10px; font-size:11px; text-align:center;">FECHA</th>
+              <th style="background:#1D1652; color:#FFFFFF; border:1px solid #15103D; padding:10px; font-size:11px; text-align:center;">HORA</th>
+              <th style="background:#1D1652; color:#FFFFFF; border:1px solid #15103D; padding:10px; font-size:11px; text-align:center;">MODALIDAD</th>
+              <th style="background:#1D1652; color:#FFFFFF; border:1px solid #15103D; padding:10px; font-size:11px; text-align:left;">CLIENTE</th>
+              <th style="background:#1D1652; color:#FFFFFF; border:1px solid #15103D; padding:10px; font-size:11px; text-align:left;">LUGAR</th>
+              <th style="background:#1D1652; color:#FFFFFF; border:1px solid #15103D; padding:10px; font-size:11px; text-align:left;">DETALLE DE ARTÍCULOS</th>
+              <th style="background:#5B76C4; color:#FFFFFF; border:1px solid #15103D; padding:10px; font-size:11px; text-align:right;">TOTAL VENTA</th>
+              <th style="background:#5B76C4; color:#FFFFFF; border:1px solid #15103D; padding:10px; font-size:11px; text-align:right;">PAGADO</th>
+              <th style="background:#B56B88; color:#FFFFFF; border:1px solid #15103D; padding:10px; font-size:11px; text-align:right;">SALDO PENDIENTE</th>
+            </tr>
+
+            ${filasHtml}
+
+            <!-- PIE DE PLANTILLA -->
+            <tr>
+              <td colspan="9" style="background:#F6D7DF; color:#15103D; border:1.5px solid #15103D; padding:9px 12px; font-size:11px; font-weight:bold; text-align:center;">
+                REGALOS Y NOVEDADES A&amp;C · FORMATO GENERADO AUTOMÁTICAMENTE · TODOS LOS DERECHOS RESERVADOS
+              </td>
+            </tr>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff' + plantillaHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `PLANTILLA-REPORTE-AYC-${getTodayISO()}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      playSuccessChime();
+      showToast('PLANTILLA DE HOJA DE CÁLCULO CON LOGO DESCARGADA.', 'success');
+    }
+
+    function exportarRespaldoJSON() {
+      const blob = new Blob([JSON.stringify({ clientes: state.clientes, ventas: state.ventas, abonos: state.abonos }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `respaldo-regalos-ayc-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Copia de seguridad descargada.', 'success');
+    }
+
+    // Confirmación doble para reiniciar el sistema (borrar todo)
+    function abrirConfirmacionReinicioPaso1() {
+      playAlertSound();
+      openModal(`
+        <div class="space-y-4 text-center py-2">
+          <div class="w-14 h-14 rounded-2xl bg-[#F6D7DF] dark:bg-[#3D2537] text-[#15103D] dark:text-[#F6D7DF] flex items-center justify-center mx-auto text-2xl font-extrabold">⚠️</div>
+          <h3 class="text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">Reiniciar sistema (Paso 1 de 2)</h3>
+          <p class="text-xs sm:text-sm text-[#544E78] dark:text-[#A4ACC4]">
+            Esta acción borrará todos los clientes, ventas y abonos registrados hasta ahora.
+          </p>
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" onclick="abrirConfirmacionReinicioPaso2()" class="flex-1 py-3 px-4 rounded-xl bg-[#1D1652] hover:bg-[#15103D] dark:bg-[#8FA6FF] dark:hover:bg-[#7A94F5] text-white dark:text-[#0F111A] font-extrabold text-sm cursor-pointer">
+              Continuar
+            </button>
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 px-4 rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] font-bold text-sm cursor-pointer">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function abrirConfirmacionReinicioPaso2() {
+      playAlertSound();
+      openModal(`
+        <div class="space-y-4 text-center py-2">
+          <div class="w-14 h-14 rounded-2xl bg-[#F6D7DF] dark:bg-[#3D2537] text-[#15103D] dark:text-[#F6D7DF] border border-[#B56B88] flex items-center justify-center mx-auto text-2xl font-extrabold">🗑️</div>
+          <h3 class="text-lg font-extrabold text-[#15103D] dark:text-[#F3F4F8]">¿Confirmar borrado total? (Paso 2 de 2)</h3>
+          <p class="text-xs sm:text-sm text-[#544E78] dark:text-[#A4ACC4]">
+            No se podrá deshacer. El sistema quedará completamente vacío y listo para empezar desde cero.
+          </p>
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" id="btn-ejecutar-reinicio-total" class="flex-1 py-3 px-4 rounded-xl bg-[#B56B88] hover:bg-[#9F5975] dark:bg-[#E29AB5] dark:hover:bg-[#D485A3] text-white dark:text-[#0F111A] font-extrabold text-sm cursor-pointer">
+              Sí, borrar todo ahora
+            </button>
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 px-4 rounded-xl bg-[#FAF7F8] dark:bg-[#1F2436] text-[#15103D] dark:text-[#F3F4F8] font-bold text-sm cursor-pointer">
+              No, conservar
+            </button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById('btn-ejecutar-reinicio-total').addEventListener('click', () => {
+        playAlertSound();
+        state.clientes = [];
+        state.ventas = [];
+        state.abonos = [];
+        state.ventaClienteId = 'publico';
+        state.articulosVenta = [];
+        saveState();
+        closeModal();
+        renderAll();
+        showToast('Sistema reiniciado por completo (0 registros).', 'success');
+      });
+    }
+
+    // Renderizado general
+    function renderAll() {
+      renderClientesView();
+      renderVentaView();
+      renderAbonosView();
+      renderReporteView();
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN DE EVENTOS
+    // =========================================================================
+    const DEFAULT_NIP = '1234';
+    let isAuthenticated = false;
+
+    function actualizarPuntosNip(valor) {
+      const dots = document.querySelectorAll('#nip-dots .nip-dot');
+      dots.forEach((dot, idx) => {
+        const activo = idx < valor.length;
+        dot.classList.toggle('bg-[#1D1652]', activo && !document.documentElement.classList.contains('dark'));
+        dot.classList.toggle('bg-[#8FA6FF]', activo && document.documentElement.classList.contains('dark'));
+        dot.classList.toggle('scale-115', activo);
+      });
+    }
+
+    function sincronizarEtiquetasLogin() {
+      const sLbl = document.getElementById('login-sound-label');
+      const tLbl = document.getElementById('login-theme-label');
+      if (sLbl) sLbl.textContent = soundEnabled ? '🔊 SONIDO ACTIVADO' : '🔇 SONIDO SILENCIADO';
+      if (tLbl) {
+        const isDark = document.documentElement.classList.contains('dark');
+        tLbl.textContent = isDark ? '☀️ MODO CLARO' : '🌙 MODO OSCURO';
+      }
+    }
+
+    function mostrarLogin(limpiar = true) {
+      isAuthenticated = false;
+      const loginScreen = document.getElementById('login-screen');
+      const appWrapper = document.getElementById('app-wrapper');
+      const nipInput = document.getElementById('login-nip-input');
+      const errMsg = document.getElementById('login-error-msg');
+
+      if (appWrapper) appWrapper.classList.add('hidden');
+      if (loginScreen) {
+        loginScreen.classList.remove('hidden');
+        loginScreen.classList.add('flex');
+      }
+      if (errMsg) errMsg.classList.add('hidden');
+      if (nipInput) {
+        if (limpiar) nipInput.value = '';
+        actualizarPuntosNip(nipInput.value);
+        setTimeout(() => nipInput.focus(), 50);
+      }
+      sincronizarEtiquetasLogin();
+    }
+
+    function validarAccesoNip() {
+      const nipInput = document.getElementById('login-nip-input');
+      const errMsg = document.getElementById('login-error-msg');
+      const card = document.getElementById('login-card');
+      const codigo = (nipInput?.value || '').trim();
+
+      if (codigo === DEFAULT_NIP) {
+        isAuthenticated = true;
+        if (errMsg) errMsg.classList.add('hidden');
+        const loginScreen = document.getElementById('login-screen');
+        const appWrapper = document.getElementById('app-wrapper');
+        if (loginScreen) {
+          loginScreen.classList.add('hidden');
+          loginScreen.classList.remove('flex');
+        }
+        if (appWrapper) {
+          appWrapper.classList.remove('hidden');
+          appWrapper.classList.add('flex');
+        }
+        playSuccessChime();
+        renderAll();
+        showToast('BIENVENIDO A REGALOS Y NOVEDADES A&C.', 'success');
+      } else {
+        playAlertSound();
+        if (errMsg) errMsg.classList.remove('hidden');
+        if (card) {
+          card.classList.remove('nip-shake');
+          void card.offsetWidth;
+          card.classList.add('nip-shake');
+          setTimeout(() => card.classList.remove('nip-shake'), 380);
+        }
+        if (nipInput) {
+          nipInput.value = '';
+          actualizarPuntosNip('');
+          nipInput.focus();
+        }
+        showToast('NIP INCORRECTO. EL NIP POR DEFECTO ES 1234.', 'error');
+      }
+    }
+
+    function activarLuzLogo(el) {
+      if (!el) return;
+      el.classList.remove('is-touched');
+      void el.offsetWidth;
+      el.classList.add('is-touched');
+      playAddSound();
+      setTimeout(() => {
+        el.classList.remove('is-touched');
+      }, 460);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      activarMayusculasEnInputs();
+      document.getElementById('cli-lugar').value = 'CORUPO';
+
+      // Referenciar 'logo_A&C.png' en encabezado y pantalla de acceso con respaldo SVG automático
+      renderBrandLogo('header-logo-box', true);
+      renderBrandLogo('login-logo-box', false);
+      document.getElementById('print-reporte-logo').innerHTML = getLogoSVG();
+
+      const headerLogoBox = document.getElementById('header-logo-box');
+      if (headerLogoBox) {
+        headerLogoBox.addEventListener('click', () => activarLuzLogo(headerLogoBox));
+        headerLogoBox.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activarLuzLogo(headerLogoBox);
+          }
+        });
+      }
+
+      const loginLogoBox = document.getElementById('login-logo-box');
+      if (loginLogoBox) {
+        loginLogoBox.addEventListener('click', () => activarLuzLogo(loginLogoBox));
+        loginLogoBox.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activarLuzLogo(loginLogoBox);
+          }
+        });
+      }
+
+      // Sonido persistente con Web Audio API
+      soundEnabled = (localStorage.getItem(SOUND_KEY) || 'on') === 'on';
+      if (!soundEnabled) {
+        document.getElementById('sound-icon').textContent = '🔇';
+        document.getElementById('sound-text').textContent = 'Silencio';
+      }
+
+      // Restaurar tema claro/oscuro guardado
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').textContent = '☀️';
+        document.getElementById('theme-text').textContent = 'Modo Claro';
+      }
+
+      loadState();
+
+      // Eventos de la pantalla de Login centrada con NIP 1234
+      const nipInput = document.getElementById('login-nip-input');
+      if (nipInput) {
+        nipInput.addEventListener('input', (e) => {
+          const soloDigitos = e.target.value.replace(/\D/g, '').slice(0, 4);
+          e.target.value = soloDigitos;
+          actualizarPuntosNip(soloDigitos);
+          document.getElementById('login-error-msg')?.classList.add('hidden');
+          if (soloDigitos.length === 4) {
+            setTimeout(() => validarAccesoNip(), 120);
+          }
+        });
+        nipInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            validarAccesoNip();
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-nip-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!nipInput || nipInput.value.length >= 4) return;
+          playClickSound();
+          nipInput.value += btn.dataset.nipKey;
+          actualizarPuntosNip(nipInput.value);
+          document.getElementById('login-error-msg')?.classList.add('hidden');
+          if (nipInput.value.length === 4) {
+            setTimeout(() => validarAccesoNip(), 120);
+          }
+        });
+      });
+
+      document.getElementById('btn-nip-borrar')?.addEventListener('click', () => {
+        if (!nipInput) return;
+        playClickSound();
+        nipInput.value = nipInput.value.slice(0, -1);
+        actualizarPuntosNip(nipInput.value);
+      });
+
+      document.getElementById('btn-nip-limpiar')?.addEventListener('click', () => {
+        if (!nipInput) return;
+        playClickSound();
+        nipInput.value = '';
+        actualizarPuntosNip('');
+        document.getElementById('login-error-msg')?.classList.add('hidden');
+      });
+
+      document.getElementById('btn-entrar-sistema')?.addEventListener('click', validarAccesoNip);
+
+      document.getElementById('login-btn-sound')?.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem(SOUND_KEY, soundEnabled ? 'on' : 'off');
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-text').textContent = soundEnabled ? 'Sonido: On' : 'Silencio';
+        sincronizarEtiquetasLogin();
+        if (soundEnabled) playAddSound();
+      });
+
+      document.getElementById('login-btn-theme')?.addEventListener('click', () => {
+        playClickSound();
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+        document.getElementById('theme-text').textContent = isDark ? 'Modo Claro' : 'Modo Oscuro';
+        sincronizarEtiquetasLogin();
+      });
+
+      document.getElementById('btn-bloquear-sistema')?.addEventListener('click', () => {
+        playClickSound();
+        mostrarLogin(true);
+        showToast('SISTEMA BLOQUEADO. INGRESA EL NIP 1234.', 'info');
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem(SOUND_KEY, soundEnabled ? 'on' : 'off');
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-text').textContent = soundEnabled ? 'Sonido: On' : 'Silencio';
+        sincronizarEtiquetasLogin();
+        if (soundEnabled) playAddSound();
+      });
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        playClickSound();
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+        document.getElementById('theme-text').textContent = isDark ? 'Modo Claro' : 'Modo Oscuro';
+        sincronizarEtiquetasLogin();
+      });
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Sección 1: Clientes
+      document.getElementById('form-alta-cliente').addEventListener('submit', handleGuardarCliente);
+      document.getElementById('buscar-clientes').addEventListener('input', (e) => {
+        state.busquedaClientes = toUpper(e.target.value);
+        renderClientesView();
+      });
+
+      // Sección 2: Registrar Venta
+      document.getElementById('btn-modal-nuevo-cliente').addEventListener('click', abrirModalNuevoClienteEnVenta);
+      document.getElementById('cliente-combo-btn').addEventListener('click', () => toggleComboClientes());
+      document.getElementById('cliente-combo-search').addEventListener('input', (e) => {
+        state.comboFiltro = toUpper(e.target.value);
+        renderComboClientesList();
+      });
+      document.getElementById('cliente-combo-search').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const primeraOpcion = document.querySelector('#cliente-combo-list button');
+          if (primeraOpcion) primeraOpcion.click();
+        } else if (e.key === 'Escape') {
+          toggleComboClientes(false);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('cliente-combo-wrapper');
+        if (state.comboOpen && wrapper && !wrapper.contains(e.target)) {
+          toggleComboClientes(false);
+        }
+      });
+
+      document.getElementById('btn-cant-menos').addEventListener('click', () => ajustarCantidadInput(-1));
+      document.getElementById('btn-cant-mas').addEventListener('click', () => ajustarCantidadInput(1));
+      document.getElementById('form-agregar-articulo').addEventListener('submit', handleAgregarArticulo);
+      document.getElementById('btn-pago-contado').addEventListener('click', () => setTipoPago('contado'));
+      document.getElementById('btn-pago-credito').addEventListener('click', () => setTipoPago('credito'));
+      document.getElementById('input-paga-con').addEventListener('input', actualizarCalculosPago);
+      document.getElementById('input-enganche').addEventListener('input', actualizarCalculosPago);
+      document.getElementById('btn-finalizar-venta').addEventListener('click', finalizarYGuardarVenta);
+
+      // Sección 3: Abonos
+      document.getElementById('buscar-abonos').addEventListener('input', (e) => {
+        state.busquedaAbonos = toUpper(e.target.value);
+        renderAbonosView();
+      });
+      document.querySelectorAll('.filtro-abono-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filtroAbonos = btn.dataset.filtroAbono;
+          renderAbonosView();
+        });
+      });
+
+      // Sección 4: Reporte
+      document.querySelectorAll('.periodo-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.periodoReporte = btn.dataset.periodo;
+          renderReporteView();
+        });
+      });
+      document.getElementById('btn-imprimir-reporte').addEventListener('click', () => window.print());
+      document.getElementById('btn-descargar-csv').addEventListener('click', descargarCSVReporte);
+      document.getElementById('btn-exportar-respaldo').addEventListener('click', exportarRespaldoJSON);
+      document.getElementById('btn-reiniciar-sistema').addEventListener('click', abrirConfirmacionReinicioPaso1);
+
+      // Cerrar modal haciendo clic en el fondo oscuro
+      document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+
+      // Preparar pestaña inicial y mostrar pantalla de acceso centrada con NIP 1234
+      switchTab('clientes');
+      mostrarLogin(true);
+    });
+  </script>
+</body>
+</html>
