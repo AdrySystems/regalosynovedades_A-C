@@ -1,0 +1,32 @@
+<svg viewBox="0 0 240 240" width="512" height="512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A&amp;C Regalos y Novedades">
+  <rect x="0" y="0" width="240" height="240" fill="#FFFFFF" />
+  <rect x="38" y="38" width="86" height="164" fill="#F6D7DF" rx="3" />
+  <g transform="translate(120, 62)">
+    <path d="M-2 10 C-8 2, -10 -8, -2 -16 C4 -8, 2 2, -2 10 Z" fill="#7E94CE" />
+    <path d="M-4 11 C-14 7, -21 -1, -18 -11 C-9 -10, -4 -2, -4 11 Z" fill="#7E94CE" opacity="0.92" />
+    <path d="M-6 12 C-18 13, -29 8, -32 -1 C-21 -3, -11 2, -6 12 Z" fill="#7E94CE" opacity="0.82" />
+    <path d="M2 10 C8 2, 10 -8, 2 -16 C-4 -8, -2 2, 2 10 Z" fill="#D7A4B5" />
+    <path d="M4 11 C14 7, 21 -1, 18 -11 C9 -10, 4 -2, 4 11 Z" fill="#D7A4B5" opacity="0.92" />
+    <path d="M6 12 C18 13, 29 8, 32 -1 C21 -3, 11 2, 6 12 Z" fill="#D7A4B5" opacity="0.82" />
+  </g>
+  <text
+    x="120"
+    y="136"
+    text-anchor="middle"
+    fill="#120C44"
+    font-family="DejaVu Serif, Georgia, Times New Roman, serif"
+    font-size="60"
+    font-weight="700"
+    letter-spacing="1"
+  >A&amp;C</text>
+  <text
+    x="120"
+    y="168"
+    text-anchor="middle"
+    fill="#120C44"
+    font-family="DejaVu Serif, Georgia, serif"
+    font-size="16"
+    font-style="italic"
+    font-weight="700"
+  >Regalos y Novedades</text>
+</svg>
